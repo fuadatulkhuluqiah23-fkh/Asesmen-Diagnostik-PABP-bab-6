@@ -871,7 +871,7 @@
         <h2 style="margin-top:8px;">Masukkan PIN Guru</h2>
         <p class="subtitle">Untuk membuka Lembar Observasi Langsung &amp; Rekap Pemetaan Kelas.</p>
         <div style="margin-top:14px;">
-          <input type="password" id="pinInput" placeholder="Masukkan PIN (default: 1234)" onkeydown="if(event.key==='Enter') loginGuru()" />
+          <input type="password" id="pinInput" placeholder="Masukkan PIN" onkeydown="if(event.key==='Enter') loginGuru()" />
         </div>
         <div class="err-msg" id="pinErr"></div>
         <div class="btn-row">
@@ -998,6 +998,25 @@
       </div>
     </section>
   </main>
+
+  <script>
+    // GANTI tulisan di bawah dengan link Apps Script Anda (berakhiran /exec)
+    const API_URL = 'https://script.google.com/macros/s/AKfycbxnYoxqgBo6DIaL6QQtQXHE_EXLCKn7f3XGSuwiNazKwvdTNWkYt6MpUEs2L9oLxfE8/exec';
+
+    if (API_URL.startsWith('https://') && !(window.google && google.script)) {
+      const buat = (ok, gagal) => new Proxy({}, {
+        get(_, nama) {
+          if (nama === 'withSuccessHandler') return f => buat(f, gagal);
+          if (nama === 'withFailureHandler') return f => buat(ok, f);
+          return (...args) => fetch(API_URL, { method: 'POST', body: JSON.stringify({ fn: nama, args }) })
+            .then(r => r.json())
+            .then(j => { if (j.error) throw new Error(j.error); if (ok) ok(j.result); })
+            .catch(e => gagal ? gagal(e) : console.error(e));
+        }
+      });
+      window.google = { script: { get run() { return buat(); } } };
+    }
+  </script>
 
   <script>
     const IS_GAS = (typeof google !== 'undefined' && google.script && google.script.run);
@@ -1434,7 +1453,7 @@
               currentPin = pin;
               openTeacherDash();
             } else {
-              showErr('pinErr', 'PIN salah. Coba lagi (default: 1234).');
+              showErr('pinErr', 'PIN salah. Coba lagi.');
             }
           })
           .verifyTeacherPin(pin);
