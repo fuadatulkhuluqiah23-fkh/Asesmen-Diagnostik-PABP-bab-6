@@ -1,1728 +1,291 @@
 <!DOCTYPE html>
-<html lang="id">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Asesmen Diagnostik PABP Kelas 7 — Bab 6</title>
-  <style>
-    :root {
-      --bg: #f3f7f5;
-      --surface: #ffffff;
-      --primary: #0f6a56;
-      --primary-light: #e6f4f0;
-      --primary-dark: #0a4d3e;
-      --accent: #d97706;
-      --accent-light: #fef3c7;
-      --text: #1c2b26;
-      --muted: #5a6f67;
-      --border: #d5e2dd;
-      --danger: #b91c1c;
-      --danger-bg: #fee2e2;
-      --info: #1d4ed8;
-      --info-bg: #dbeafe;
-      --radius: 16px;
-      --shadow: 0 8px 28px rgba(15, 106, 86, 0.08);
-    }
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Asesmen Diagnostik PABP Kelas 7, Bab 6</title>
+<style>
+:root{--bg:#f4f7f5;--card:#fff;--teks:#2f3e39;--utama:#4f7f70;--lembut:#e5efea;--garis:#d5e0db}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--teks);font:16px/1.55 'Segoe UI',system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:16px}
+header{display:flex;justify-content:space-between;gap:8px;align-items:center}
+h1{font-size:1.2rem}h2{font-size:1.05rem}
+.kartu{background:var(--card);border:1px solid var(--garis);border-radius:12px;padding:16px;margin:12px 0}
+.opsi{display:block;border:1px solid var(--garis);border-radius:8px;padding:9px 12px;margin:6px 0;cursor:pointer}
+.opsi:has(:checked){background:var(--lembut);border-color:var(--utama)}
+input:not([type=radio]):not([type=checkbox]),select,textarea{width:100%;padding:9px;margin:4px 0;border:1px solid var(--garis);border-radius:8px;font:inherit}
+button{background:var(--utama);color:#fff;border:0;border-radius:8px;padding:10px 16px;font:inherit;cursor:pointer;margin:4px 4px 4px 0}
+button.pudar{background:var(--lembut);color:var(--teks)}
+.tabel{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.85rem}
+td,th{border:1px solid var(--garis);padding:6px;text-align:left;vertical-align:top}th{background:var(--lembut)}
+[hidden]{display:none!important}
+header{background:var(--utama);color:#fff;border-radius:14px;padding:4px 16px}
+#maju{position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5;font-size:.85rem}
+progress{width:100%;height:8px;accent-color:var(--utama)}
+.kartu p{margin-top:0}.opsi input{accent-color:var(--utama);margin-right:6px}
+.urut{display:block;width:100%;text-align:left}
+.kurang{border:2px solid #b4695f}
+:focus-visible{outline:3px solid #8fb8aa;outline-offset:2px}
+.nav{display:flex;justify-content:space-between;gap:8px}
+</style></head><body><main>
+<header><h1>🌌 Asesmen Diagnostik PABP Kelas 7, Bab 6</h1><button class="pudar" id="mode">Mode Guru</button></header>
+<div id="pesan" class="kartu" role="status" hidden></div>
 
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    body {
-      margin: 0;
-      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
-      background: linear-gradient(180deg, #e7f2ee 0%, var(--bg) 280px);
-      color: var(--text);
-      line-height: 1.55;
-      min-height: 100vh;
-    }
+<section id="siswa">
+  <div id="maju"><span id="langkah"></span><progress id="bilah" max="25" value="0"></progress></div>
+  <div class="kartu" id="awal">
+    <p>Halo! Jawabanmu <b>tidak masuk nilai rapor</b>. Jawablah dengan jujur dan santai. Kalau belum tahu, pilih "Belum tahu".</p>
+    <label>Nama lengkap<input id="nama"></label>
+    <label>Kelas<select id="kelas"><option value="">Pilih kelas</option><option>7A</option><option>7B</option><option>7C</option><option>7D</option><option>7E</option><option>7F</option></select></label>
+  </div>
+  <div id="soal"></div>
+  <div class="nav"><button class="pudar" id="balik">Kembali</button><button id="lanjut">Lanjut</button><button id="kirim">Kirim jawaban</button></div>
+</section>
+<div class="kartu" id="selesai" hidden><h2>🌟 Terima kasih!</h2><p>Jawabanmu sudah tersimpan. Sampai jumpa di pelajaran Bab 6.</p><button id="baru">Isi untuk siswa lain</button></div>
 
-    .topbar {
-      background: #0d4b3e;
-      color: #fff;
-      padding: 12px 16px;
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      box-shadow: 0 2px 12px rgba(0,0,0,0.12);
-    }
-    .topbar-inner {
-      max-width: 780px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      font-size: 0.95rem;
-    }
-    .brand-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: rgba(255,255,255,0.16);
-      display: grid;
-      place-items: center;
-      font-size: 1.15rem;
-      flex-shrink: 0;
-    }
-    .brand small {
-      display: block;
-      font-weight: 400;
-      opacity: 0.82;
-      font-size: 0.72rem;
-    }
-    .mode-btn {
-      background: rgba(255,255,255,0.14);
-      border: 1px solid rgba(255,255,255,0.3);
-      color: #fff;
-      padding: 7px 13px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: 0.15s;
-    }
-    .mode-btn:hover { background: rgba(255,255,255,0.24); }
-
-    .container {
-      max-width: 780px;
-      margin: 0 auto;
-      padding: 20px 16px 48px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px 20px;
-      box-shadow: var(--shadow);
-      margin-bottom: 16px;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-    }
-    .badge-green { background: var(--primary-light); color: var(--primary-dark); }
-    .badge-amber { background: var(--accent-light); color: #92400e; }
-    .badge-blue { background: var(--info-bg); color: var(--info); }
-    .badge-red { background: var(--danger-bg); color: var(--danger); }
-
-    h1 { font-size: 1.45rem; margin: 10px 0 8px; line-height: 1.3; }
-    h2 { font-size: 1.18rem; margin: 0 0 6px; line-height: 1.35; }
-    h3 { font-size: 1rem; margin: 0 0 8px; }
-    .subtitle { color: var(--muted); font-size: 0.92rem; margin: 0; }
-
-    .progress-wrap { margin-bottom: 16px; }
-    .progress-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.8rem;
-      color: var(--muted);
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-    .progress-bar {
-      height: 10px;
-      background: #d9e7e2;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-    .progress-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--primary), #18a586);
-      border-radius: 999px;
-      transition: width 0.3s ease;
-    }
-
-    .q-block {
-      padding: 16px 0;
-      border-bottom: 1px dashed var(--border);
-    }
-    .q-block:last-child { border-bottom: none; padding-bottom: 4px; }
-    .q-label {
-      font-weight: 700;
-      font-size: 0.96rem;
-      margin-bottom: 10px;
-      display: block;
-    }
-    .q-num {
-      display: inline-block;
-      min-width: 24px;
-      height: 24px;
-      line-height: 24px;
-      text-align: center;
-      border-radius: 7px;
-      background: var(--primary-light);
-      color: var(--primary);
-      font-size: 0.8rem;
-      margin-right: 6px;
-      font-weight: 800;
-    }
-    .q-hint {
-      display: block;
-      font-size: 0.8rem;
-      color: var(--muted);
-      font-weight: 400;
-      margin-top: 2px;
-    }
-
-    .opt-list {
-      display: grid;
-      gap: 9px;
-    }
-    .opt-list.grid-2 {
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-    }
-    .opt {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 12px 14px;
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      cursor: pointer;
-      transition: 0.15s;
-      background: #fff;
-      font-size: 0.92rem;
-    }
-    .opt:hover { border-color: var(--primary); background: #f8fcfa; }
-    .opt input {
-      margin-top: 3px;
-      accent-color: var(--primary);
-      width: 17px;
-      height: 17px;
-      flex-shrink: 0;
-    }
-    .opt.selected {
-      border-color: var(--primary);
-      background: var(--primary-light);
-      font-weight: 600;
-    }
-    .opt-emoji { font-size: 1.35rem; line-height: 1.2; }
-    .rank-badge {
-      min-width: 28px;
-      height: 28px;
-      border-radius: 999px;
-      border: 1.5px dashed var(--border);
-      display: inline-grid;
-      place-items: center;
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: var(--muted);
-      flex-shrink: 0;
-      background: #f8faf9;
-    }
-    .opt.ranked {
-      border-color: var(--primary);
-      background: var(--primary-light);
-      font-weight: 600;
-    }
-    .opt.ranked .rank-badge {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-      border-style: solid;
-    }
-    .rank-toolbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-top: 8px;
-      flex-wrap: wrap;
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-    .rank-reset-btn {
-      background: #e9f1ee;
-      color: var(--text);
-      border: none;
-      border-radius: 8px;
-      padding: 5px 11px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .rank-reset-btn:hover { background: #d9e6e1; }
-
-    input[type="text"], input[type="password"], select, textarea {
-      width: 100%;
-      padding: 11px 13px;
-      border: 1.5px solid var(--border);
-      border-radius: 11px;
-      font-size: 0.94rem;
-      font-family: inherit;
-      color: var(--text);
-      background: #fff;
-      transition: 0.15s;
-    }
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(15, 106, 86, 0.12);
-    }
-    textarea { resize: vertical; min-height: 78px; }
-
-    .btn-row {
-      display: flex;
-      gap: 10px;
-      justify-content: space-between;
-      margin-top: 20px;
-      flex-wrap: wrap;
-    }
-    .btn {
-      padding: 12px 20px;
-      border-radius: 12px;
-      border: none;
-      font-weight: 700;
-      font-size: 0.94rem;
-      cursor: pointer;
-      transition: 0.15s;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-      flex: 1;
-      min-width: 160px;
-    }
-    .btn-primary:hover { background: var(--primary-dark); }
-    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
-    .btn-secondary {
-      background: #e9f1ee;
-      color: var(--text);
-      min-width: 110px;
-    }
-    .btn-secondary:hover { background: #d9e6e1; }
-
-    .notice {
-      background: var(--accent-light);
-      border: 1px solid #fcd34d;
-      color: #78350f;
-      padding: 12px 14px;
-      border-radius: 12px;
-      font-size: 0.88rem;
-      margin: 14px 0;
-    }
-    .preview-banner {
-      background: #eef2ff;
-      border: 1px solid #c7d2fe;
-      color: #3730a3;
-      padding: 8px 12px;
-      border-radius: 10px;
-      font-size: 0.8rem;
-      margin-bottom: 12px;
-    }
-    .err-msg {
-      color: var(--danger);
-      background: var(--danger-bg);
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 0.86rem;
-      margin-top: 12px;
-      display: none;
-    }
-
-    .visual-box {
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      margin: 10px 0 14px;
-      background: #0b192c;
-    }
-    .visual-box svg { display: block; width: 100%; height: auto; }
-
-    /* Teacher Mode */
-    .tabs {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 14px;
-      background: #e5efeb;
-      padding: 5px;
-      border-radius: 12px;
-    }
-    .tab-btn {
-      flex: 1;
-      border: none;
-      background: transparent;
-      padding: 10px 12px;
-      border-radius: 9px;
-      font-weight: 700;
-      font-size: 0.88rem;
-      color: var(--muted);
-      cursor: pointer;
-    }
-    .tab-btn.active {
-      background: #fff;
-      color: var(--primary-dark);
-      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-    }
-
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-    .kpi {
-      background: #f6faf8;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      text-align: center;
-    }
-    .kpi strong {
-      display: block;
-      font-size: 1.5rem;
-      color: var(--primary);
-      line-height: 1.2;
-    }
-    .kpi span { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
-
-    .bar-row { margin-bottom: 10px; }
-    .bar-label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.85rem;
-      margin-bottom: 4px;
-      font-weight: 600;
-    }
-    .bar-track {
-      height: 10px;
-      background: #e4eeea;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-    .bar-fill {
-      height: 100%;
-      background: var(--primary);
-      border-radius: 999px;
-    }
-
-    .obs-aspect {
-      background: #f9fcfa;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 13px;
-      margin-bottom: 12px;
-    }
-    .obs-title { font-weight: 700; font-size: 0.94rem; margin-bottom: 8px; }
-    .score-btns {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-    .score-opt {
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 8px;
-      cursor: pointer;
-      background: #fff;
-      font-size: 0.8rem;
-      text-align: center;
-      transition: 0.15s;
-    }
-    .score-opt strong { display: block; font-size: 0.92rem; margin-bottom: 2px; }
-    .score-opt input { display: none; }
-    .score-opt.active-1 { border-color: #dc2626; background: #fee2e2; color: #7f1d1d; }
-    .score-opt.active-2 { border-color: #d97706; background: #fef3c7; color: #78350f; }
-    .score-opt.active-3 { border-color: #059669; background: #d1fae5; color: #064e3b; }
-
-    .obs-desc {
-      font-size: 0.77rem;
-      color: var(--muted);
-      margin-top: 8px;
-      line-height: 1.4;
-    }
-
-    .table-wrap { overflow-x: auto; margin-top: 8px; }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.82rem;
-    }
-    th, td {
-      padding: 8px 9px;
-      border-bottom: 1px solid var(--border);
-      text-align: left;
-      vertical-align: top;
-    }
-    th {
-      background: #f0f6f4;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .hidden { display: none !important; }
-    .center { text-align: center; }
-    .done-icon {
-      width: 68px;
-      height: 68px;
-      border-radius: 50%;
-      background: var(--primary-light);
-      color: var(--primary);
-      display: grid;
-      place-items: center;
-      font-size: 2rem;
-      margin: 0 auto 12px;
-    }
-  </style>
-</head>
-<body>
-
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
-        <div class="brand-icon" id="secretUnlockIcon" onclick="handleSecretTap()" title="PABP Kelas 7" style="cursor:pointer;">🌌</div>
-        <div>
-          Asesmen Diagnostik PABP Kelas 7
-          <small>Bab 6 • Alam Semesta sebagai Tanda Kekuasaan Allah SWT</small>
-        </div>
-      </div>
-      <button class="mode-btn" id="modeToggleBtn" onclick="toggleMode()">👩‍🏫 Mode Guru</button>
+<section id="guru" hidden>
+  <div class="kartu" id="masuk"><label>PIN Guru<input id="pin" type="password"></label><button id="login">Masuk</button></div>
+  <div id="dasbor" hidden>
+    <div class="kartu"><h2>Cek membaca dan observasi</h2>
+      <label>Nama siswa<input id="o_nama" list="daftar"></label><datalist id="daftar"></datalist>
+      <label>Kelas<input id="o_kelas"></label>
+      <div id="rubrik"></div>
+      <button id="s_baca">Simpan cek membaca</button>
+      <div id="amatan"></div>
+      <label>Catatan<textarea id="catatan"></textarea></label>
+      <button id="s_obs">Simpan observasi</button>
     </div>
-  </header>
-
-  <main class="container">
-    <div id="previewBanner" class="preview-banner hidden">
-      ℹ️ <strong>Mode Simulasi Lokal:</strong> Data disimpan sementara di browser Anda untuk uji coba. Setelah dipasang di Google Sheet (Apps Script), seluruh data otomatis terkumpul online.
+    <div class="kartu"><h2>Profil kesiapan dan strategi</h2>
+      <button id="muat">Muat ulang</button><button class="pudar" id="hapus">Arsipkan dan hapus data</button>
+      <div id="ringkas"></div><div class="tabel" id="profil"></div>
     </div>
+  </div>
+</section>
+</main>
+<script>
+// GANTI dengan link Apps Script Anda (berakhiran /exec)
+const API_URL = 'TEMPEL_LINK_EXEC_DI_SINI';
 
-    <!-- ================= STUDENT VIEW ================= -->
-    <section id="studentView">
-      <div class="progress-wrap hidden" id="progressWrap">
-        <div class="progress-meta">
-          <span id="stepLabel">Langkah 1 dari 6</span>
-          <span id="stepPct">0%</span>
-        </div>
-        <div class="progress-bar">
-          <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
-        </div>
-      </div>
+const $ = id => document.getElementById(id);
+const BT = 'Belum tahu', LAIN = 'Lainnya';
+// [jenis, pertanyaan, pilihan]  jenis: k=kuis (diacak), r=satu, c=banyak, u=urutan, t=isian
+const SOAL = [
+['k','Bacaan gunnah terjadi pada huruf …',['mim dan nun yang bertasydid','ba dan dal yang berharakat sukun','alif yang didahului fathah']],
+['k','Manakah kata yang mengandung bacaan gunnah?',['قُلْ','ثُمَّ','مَاءٍ']],
+['r','Bagaimana kemampuanmu membaca Al-Qur’an saat ini?',['Lancar dengan tajwid','Lancar, tetapi tajwid belum yakin','Masih terbata-bata','Masih mengenal huruf']],
+['k','Q.S. al-Anbiyā’/21: 30 menyebutkan bahwa segala sesuatu yang hidup dijadikan dari …',['tanah','cahaya','air']],
+['k','Q.S. al-A‘rāf/7: 54 menyebutkan bahwa langit dan bumi diciptakan dalam …',['enam masa','tujuh masa','dua masa']],
+['k','Mengapa terjadi siang dan malam?',['Bumi mengelilingi matahari selama setahun','Bulan menutupi matahari pada malam hari','Bumi berputar pada porosnya']],
+['k','Menurut hadis riwayat Muslim, orang yang menempuh jalan untuk mencari ilmu akan …',['dimudahkan jalannya menuju surga','dilapangkan rezekinya di dunia','dipanjangkan umurnya']],
+['k','Selokan di dekat sekolah sering meluap. Tindakan mana yang paling tepat lebih dahulu?',['Menunggu hujan reda lalu membiarkannya','Mencari penyebabnya, misalnya sampah, lalu mengatasinya bersama','Menyalahkan warga di sekitar sekolah']],
+['k','Poster ajakan hemat air yang baik sebaiknya memuat …',['gambar sebanyak-banyaknya tanpa tulisan','tulisan panjang dengan huruf kecil','pesan singkat, gambar pendukung, dan ajakan yang jelas']],
+['k','Manakah rencana aksi yang paling mudah diperiksa keberhasilannya?',['Saya akan mencintai alam','Setiap selesai berwudu, saya menutup keran dengan rapat','Semua orang harus peduli lingkungan']],
+['k','Menurut ajaran Islam, langit, bumi, dan seluruh isinya ada karena …',['terjadi dengan sendirinya','diciptakan Allah Swt. sebagai al-Khāliq','dibentuk oleh kekuatan alam tanpa Pencipta']],
+['k','Matahari, bulan, dan planet beredar dengan teratur. Hal ini menunjukkan bahwa Allah Swt. bersifat al-Qadīr, artinya …',['Maha Kuasa menciptakan dan mengatur alam semesta','Maha Mendengar semua doa','Maha Pemberi rezeki']],
+['k','Pernyataan yang tepat tentang Allah Swt. Yang Maha Berkehendak adalah …',['Alam tercipta karena Allah membutuhkan bantuan makhluk','Alam diciptakan dan berjalan sesuai kehendak Allah','Sebagian alam berjalan di luar kehendak Allah']],
+['c','Fenomena apa yang paling membuatmu penasaran?',['Benda langit','Hujan dan air','Gunung dan laut','Tumbuhan dan hewan']],
+['u','Kegiatan apa yang paling membantumu memahami pelajaran? Ketuk berurutan dari yang paling dominan.',['Melihat gambar atau video','Mendengar penjelasan dan berdiskusi','Praktik atau pengamatan','Membaca dan mencatat']],
+['r','Karya apa yang ingin kamu buat?',['Poster','Infografik','Naskah doa syukur','Video pendek']],
+['r','Kamu paling nyaman belajar dengan cara …',['Sendiri','Berpasangan','Kelompok kecil']],
+['t','Satu hal tentang alam semesta yang ingin kamu ketahui adalah …'],
+['r','Bagaimana perasaanmu hari ini?',['Bersemangat','Biasa saja','Lelah','Sedang tidak ingin bercerita',LAIN]],
+['r','Bagaimana perasaanmu saat mengikuti mata pelajaran PABP?',['Senang dan bersemangat','Biasa saja','Bosan','Mengantuk atau lelah','Cemas atau takut salah',LAIN]],
+['c','Apa yang biasanya membuatmu sulit fokus?',['Suasana ramai','Mengantuk','Penjelasan terlalu cepat','Kurang paham','Sulit melihat atau mendengar','Tidak ada',LAIN]],
+['c','Apa yang membuatmu semangat belajar?',['Permainan atau kuis','Tugas bersama teman','Contoh dari kehidupan sehari-hari','Pujian atas usaha','Kesempatan memilih tugas',LAIN]],
+['r','Apa yang kamu lakukan jika belum paham pada materi?',['Bertanya kepada guru','Bertanya kepada teman','Mencari sendiri di buku atau internet','Diam saja',LAIN]],
+['r','Jika belum paham, bantuan apa yang kamu inginkan?',['Dijelaskan ulang oleh guru secara pribadi','Dibantu teman','Diberi contoh bergambar','Diberi waktu tambahan',LAIN]],
+['t','Adakah hal yang perlu Ibu Guru ketahui agar kamu nyaman belajar? (boleh dikosongkan)']];
+const BAGIAN = {1:'Bagian A: Kesiapan belajar',14:'Bagian B: Minat dan cara belajar',19:'Bagian C: Kondisi dan kebutuhan belajar'};
 
-      <!-- STEP 0: INTRO -->
-      <div class="card" id="step0">
-        <span class="badge badge-green">✨ Sebelum Mulai Belajar</span>
-        <h1>Halo, anak-anak hebat kelas 7!</h1>
-        <p class="subtitle">
-          Sebelum kita mulai belajar <strong>Bab 6: Alam Semesta sebagai Tanda Kekuasaan Allah SWT</strong>, Bapak/Ibu ingin mengenal kalian lebih dekat.
-        </p>
-        <div class="notice">
-          <strong>Tenang saja:</strong> Jawaban kalian di sini <strong>TIDAK masuk nilai rapor</strong> dan tidak ada jawaban yang membuat kalian dimarahi. Jawablah dengan jujur dan santai agar pelajaran kita nanti jadi lebih seru dan sesuai dengan kebutuhan kalian!
-        </div>
-        <div class="q-block" style="border-bottom:none;">
-          <label class="q-label">Nama Lengkap</label>
-          <input type="text" id="s_nama" placeholder="Contoh: Ahmad Fauzan" />
-        </div>
-        <div class="q-block" style="border-bottom:none; padding-top:4px;">
-          <label class="q-label">Kelas</label>
-          <input type="text" id="s_kelas" placeholder="Contoh: 7A" />
-        </div>
-        <div class="err-msg" id="err0"></div>
-        <div class="btn-row">
-          <button class="btn btn-primary" onclick="goStep(1)">Mulai Sekarang →</button>
-        </div>
-      </div>
+const acak = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let urutan = [], teksBaru = {}, pin = '', hal = 0, terkirim = false;
+const HAL = [[1, 13], [14, 18], [19, 25]];
 
-      <!-- STEP 1: BAGIAN A1 -->
-      <div class="card hidden" id="step1">
-        <span class="badge badge-green">Bagian A1 • Kenali Dirimu</span>
-        <h2>Pilihan Santai (Gaya Belajar &amp; Kondisi Kelas)</h2>
-        <p class="subtitle">Pilih jawaban yang paling menggambarkan dirimu saat ini.</p>
+function info(t) { $('pesan').textContent = t; $('pesan').hidden = !t; if (t) scrollTo(0, 0); }
 
-        <div class="q-block">
-          <span class="q-label"><span class="q-num">1</span>Kalau belajar materi baru, urutkan cara belajar dari yang paling dominan sampai yang paling jarang kamu gunakan!<span class="q-hint">Tap berurutan: sentuhan pertama jadi <strong>#1 (Paling Dominan)</strong>, kedua jadi <strong>#2</strong>, sampai <strong>#4 (Paling Jarang)</strong>. Tap lagi untuk membatalkan.</span></span>
-          <div class="opt-list" id="q1RankList">
-            <button type="button" class="opt" style="text-align:left; width:100%; font-family:inherit;" data-val="Visual" onclick="toggleQ1Rank(this)">
-              <span class="rank-badge">-</span>
-              <span>👀 Melihat gambar, foto, video pendek, atau diagram (Visual)</span>
-            </button>
-            <button type="button" class="opt" style="text-align:left; width:100%; font-family:inherit;" data-val="Auditori" onclick="toggleQ1Rank(this)">
-              <span class="rank-badge">-</span>
-              <span>🎧 Mendengarkan penjelasan guru atau berdiskusi dengan teman (Auditori)</span>
-            </button>
-            <button type="button" class="opt" style="text-align:left; width:100%; font-family:inherit;" data-val="Kinestetik" onclick="toggleQ1Rank(this)">
-              <span class="rank-badge">-</span>
-              <span>🛠️ Mencoba langsung, membuat karya, atau bergerak/praktik di luar kelas (Kinestetik)</span>
-            </button>
-            <button type="button" class="opt" style="text-align:left; width:100%; font-family:inherit;" data-val="Membaca/Menulis" onclick="toggleQ1Rank(this)">
-              <span class="rank-badge">-</span>
-              <span>📖 Membaca buku teks dan mencatat poin pentingnya sendiri (Membaca/Menulis)</span>
-            </button>
-          </div>
-          <div class="rank-toolbar">
-            <span id="q1RankPreview">Urutan saat ini: <em>belum dipilih (0/4)</em></span>
-            <button type="button" class="rank-reset-btn" onclick="resetQ1Rank()">↺ Ulangi urutan</button>
-          </div>
-        </div>
+async function api(fn, ...args) {
+  if (!API_URL.startsWith('https://')) throw new Error('Link /exec belum diisi.');
+  const j = await (await fetch(API_URL, {method:'POST', body:JSON.stringify({fn, args})})).json();
+  if (j.error) throw new Error(j.error);
+  return j.result;
+}
 
-        <div class="q-block">
-          <span class="q-label"><span class="q-num">2</span>Dari fenomena alam di bawah ini, mana yang paling membuatmu penasaran?<span class="q-hint">Boleh pilih lebih dari satu.</span></span>
-          <div class="opt-list">
-            <label class="opt"><input type="checkbox" name="q2" value="Bintang, bulan, planet, dan luar angkasa"><span>Bintang, bulan, planet, dan luasnya luar angkasa</span></label>
-            <label class="opt"><input type="checkbox" name="q2" value="Hujan, petir, dan pelangi"><span>Bagaimana hujan, petir, dan pelangi bisa terjadi</span></label>
-            <label class="opt"><input type="checkbox" name="q2" value="Pergantian siang-malam dan cuaca"><span>Pergantian siang dan malam serta perubahan cuaca</span></label>
-            <label class="opt"><input type="checkbox" name="q2" value="Gunung, laut, hutan, tumbuhan/hewan"><span>Gunung, laut, hutan, atau tumbuhan dan hewan di sekitar rumah/sekolah</span></label>
-          </div>
-        </div>
+function gambar() {
+  $('soal').innerHTML = SOAL.map(([j, q, p], i) => {
+    const n = i + 1;
+    let isi = '';
+    if (j === 't') isi = `<textarea name="q${n}"></textarea>`;
+    else if (j === 'u') isi = p.map(o => `<button type="button" class="pudar urut" data-v="${o}">${o}</button>`).join('');
+    else isi = (j === 'k' ? [...acak(p), BT] : p).map(o =>
+      `<label class="opsi"><input type="${j === 'c' ? 'checkbox' : 'radio'}" name="q${n}" value="${o}"> ${o}</label>`).join('')
+      + (p.includes(LAIN) ? `<input id="lain${n}" placeholder="Jika memilih Lainnya, tulis di sini">` : '');
+    return (BAGIAN[n] ? `<h2>${BAGIAN[n]}</h2>` : '') + `<div class="kartu"><p><b>${n}. <span id="t${n}">${esc(teksBaru[n] || q)}</span></b></p>${isi}</div>`;
+  }).join('');
+  const kartu = [...$('soal').children];
+  HAL.forEach(([a, z], h) => {
+    const d = document.createElement('div');
+    d.className = 'hal';
+    const mulai = kartu.findIndex(e => e.querySelector('#t' + a)) - 1;
+    const akhir = kartu.findIndex(e => e.querySelector('#t' + z));
+    d.append(...kartu.slice(mulai, akhir + 1));
+    $('soal').append(d);
+  });
+}
 
-        <div class="q-block">
-          <span class="q-label"><span class="q-num">3</span>Bagaimana perasaanmu saat akan mengikuti pelajaran hari ini?</span>
-          <div class="opt-list grid-2">
-            <label class="opt"><input type="radio" name="q3" value="Senang dan bersemangat"><span class="opt-emoji">😊</span><span>Senang dan bersemangat</span></label>
-            <label class="opt"><input type="radio" name="q3" value="Biasa saja"><span class="opt-emoji">😐</span><span>Biasa saja</span></label>
-            <label class="opt"><input type="radio" name="q3" value="Agak lelah atau mengantuk"><span class="opt-emoji">😴</span><span>Agak lelah atau mengantuk</span></label>
-            <label class="opt"><input type="radio" name="q3" value="Sedang ada pikiran/masalah"><span class="opt-emoji">😔</span><span>Sedang ada pikiran/masalah yang mengganggu fokus</span></label>
-          </div>
-        </div>
-
-        <div class="q-block">
-          <span class="q-label"><span class="q-num">4</span>Saat ada bagian pelajaran yang belum kamu mengerti di kelas, apa yang biasanya kamu lakukan?</span>
-          <div class="opt-list">
-            <label class="opt"><input type="radio" name="q4" value="Langsung angkat tangan dan bertanya ke guru"><span>Langsung angkat tangan dan bertanya kepada guru</span></label>
-            <label class="opt"><input type="radio" name="q4" value="Bertanya pelan-pelan ke teman sebangku"><span>Bertanya pelan-pelan ke teman sebangku</span></label>
-            <label class="opt"><input type="radio" name="q4" value="Diam saja karena malu/takut salah"><span>Diam saja karena malu atau takut salah</span></label>
-            <label class="opt"><input type="radio" name="q4" value="Mencari sendiri nanti di rumah"><span>Mencari sendiri di buku atau internet nanti di rumah</span></label>
-          </div>
-        </div>
-
-        <div class="err-msg" id="err1"></div>
-        <div class="btn-row">
-          <button class="btn btn-secondary" onclick="goStep(0)">← Kembali</button>
-          <button class="btn btn-primary" onclick="goStep(2)">Lanjut Bagian A2 →</button>
-        </div>
-      </div>
-
-      <!-- STEP 2: BAGIAN A2 -->
-      <div class="card hidden" id="step2">
-        <span class="badge badge-green">Bagian A2 • Obrolan Ringan</span>
-        <h2>Latar Belakang &amp; Kebiasaan</h2>
-        <p class="subtitle">Ceritakan singkat supaya Bapak/Ibu bisa menyesuaikan contoh yang akrab buatmu.</p>
-
-        <div class="q-block">
-          <span class="q-label"><span class="q-num">5</span>Sebelum masuk SMP ini, kamu berasal dari mana?</span>
-          <div class="opt-list">
-            <label class="opt"><input type="radio" name="q5" value="SD Umum (tanpa les agama/TPQ)"><span>SD Umum (tanpa les agama/TPQ)</span></label>
-            <label class="opt"><input type="radio" name="q5" value="SD Umum + TPQ/Madrasah Diniyah"><span>SD Umum + pernah/masih ikut TPQ atau Madrasah Diniyah</span></label>
-            <label class="opt"><input type="radio" name="q5" value="Madrasah Ibtidaiyah (MI)"><span>Madrasah Ibtidaiyah (MI)</span></label>
-            <label class="opt"><input type="radio" name="q5" value="Lainnya"><span>Lainnya (tulis di bawah)</span></label>
-          </div>
-          <input type="text" id="q5_lainnya" class="hidden" style="margin-top:8px;" placeholder="Tulis asal sekolahmu..." />
-        </div>
-
-        <div class="q-block">
-          <label class="q-label" for="q6"><span class="q-num">6</span>Di lingkungan tempat tinggalmu, pemandangan atau kejadian alam apa yang paling sering kamu lihat sehari-hari?</label>
-          <input type="text" id="q6" placeholder="Contoh: sawah, sungai, pegunungan, jalanan kota, hujan deras, kebun..." />
-        </div>
-
-        <div class="q-block">
-          <span class="q-label"><span class="q-num">7</span>Kalau kamu melihat hal aneh atau menakjubkan di alam, apa yang biasanya kamu pikirkan?</span>
-          <div class="opt-list">
-            <label class="opt"><input type="radio" name="q7" value="Keren saja lalu lanjut aktivitas"><span>"Wah, keren banget!" lalu langsung lanjut beraktivitas</span></label>
-            <label class="opt"><input type="radio" name="q7" value="Ingin tahu penjelasan ilmiahnya"><span>"Kok bisa ya terjadi begitu?" (ingin tahu penjelasan ilmiahnya)</span></label>
-            <label class="opt"><input type="radio" name="q7" value="Langsung mengaitkan ke Allah"><span>"Masya Allah, hebat sekali Allah yang mengaturnya"</span></label>
-            <label class="opt"><input type="radio" name="q7" value="Jarang memperhatikan"><span>Jarang memperhatikan hal-hal seperti itu</span></label>
-          </div>
-        </div>
-
-        <div class="q-block">
-          <span class="q-label"><span class="q-num">8</span>Di rumah, siapa yang biasanya menemani atau mengingatkanmu saat belajar atau beribadah?</span>
-          <div class="opt-list">
-            <label class="opt"><input type="radio" name="q8" value="Orang tua / wali"><span>Orang tua / wali</span></label>
-            <label class="opt"><input type="radio" name="q8" value="Kakak atau saudara"><span>Kakak atau saudara lainnya</span></label>
-            <label class="opt"><input type="radio" name="q8" value="Sendiri atas kesadaran pribadi"><span>Belajar sendiri atas kesadaran pribadi</span></label>
-            <label class="opt"><input type="radio" name="q8" value="Jarang ada yang mengingatkan"><span>Jarang ada yang mengingatkan/menemani</span></label>
-          </div>
-        </div>
-
-        <div class="q-block">
-          <label class="q-label" for="q9"><span class="q-num">9</span>Suasana kelas seperti apa yang membuatmu paling nyaman dan berani menyampaikan pendapat?</label>
-          <input type="text" id="q9" placeholder="Tulis 1 kalimat singkat..." />
-        </div>
-
-        <div class="q-block">
-          <label class="q-label" for="q10"><span class="q-num">10</span>Satu hal yang sering membuatmu bosan atau kesulitan mengikuti pelajaran agama di sekolah sebelumnya adalah...</label>
-          <input type="text" id="q10" placeholder="Tulis jujur ya, 1 kalimat singkat..." />
-        </div>
-
-        <div class="err-msg" id="err2"></div>
-        <div class="btn-row">
-          <button class="btn btn-secondary" onclick="goStep(1)">← Kembali</button>
-          <button class="btn btn-primary" onclick="goStep(3)">Lanjut Kuis Pemantik →</button>
-        </div>
-      </div>
-
-      <!-- STEP 3: BAGIAN B1 -->
-      <div class="card hidden" id="step3">
-        <span class="badge badge-amber">Bagian B1 • Kuis Pemantik (Tanpa Nilai Rapor)</span>
-        <h2>Yuk Cek Pengetahuan Awal!</h2>
-        <p class="subtitle">Jangan takut salah ya—nilai kuis ini <strong>tidak ditampilkan dan tidak masuk rapor</strong>.</p>
-
-        <div class="q-block">
-          <span class="q-label"><span class="q-num">11</span>Allah SWT memiliki nama <em>Al-Khaliq</em> dan <em>Al-Qadir</em>. Menurutmu, apa arti paling tepat dari keduanya dalam kehidupan sehari-hari?</span>
-          <div class="opt-list">
-            <label class="opt"><input type="radio" name="q11" value="A"><span>A. Allah Maha Mencipta dan Maha Kuasa mengatur seluruh isi alam semesta</span></label>
-            <label class="opt"><input type="radio" name="q11" value="B"><span>B. Allah hanya menciptakan manusia, sedangkan alam terjadi dengan sendirinya</span></label>
-            <label class="opt"><input type="radio" name="q11" value="C"><span>C. Allah Maha Melihat dan Maha Mendengar doa kita</span></label>
-            <label class="opt"><input type="radio" name="q11" value="D"><span>D. Belum tahu / masih bingung</span></label>
-          </div>
-        </div>
-
-        <div class="q-block">
-          <span class="q-label"><span class="q-num">12</span>Berdasarkan pelajaran IPA saat SD, mengapa di bumi ada pergantian siang dan malam secara teratur?</span>
-          <div class="opt-list">
-            <label class="opt"><input type="radio" name="q12" value="A"><span>A. Karena bumi berputar pada porosnya (rotasi) sambil mengelilingi matahari</span></label>
-            <label class="opt"><input type="radio" name="q12" value="B"><span>B. Karena matahari berjalan naik dan turun di balik gunung setiap hari</span></label>
-            <label class="opt"><input type="radio" name="q12" value="C"><span>C. Karena bulan menutupi matahari setiap malam</span></label>
-            <label class="opt"><input type="radio" name="q12" value="D"><span>D. Lupa / belum pernah tahu</span></label>
-          </div>
-        </div>
-
-        <div class="q-block">
-          <span class="q-label"><span class="q-num">13</span>Air hujan yang turun ke bumi, mengalir ke sungai, lalu menguap lagi ke langit membentuk awan disebut...</span>
-          <div class="opt-list">
-            <label class="opt"><input type="radio" name="q13" value="A"><span>A. Siklus air (daur air)</span></label>
-            <label class="opt"><input type="radio" name="q13" value="B"><span>B. Gravitasi bumi</span></label>
-            <label class="opt"><input type="radio" name="q13" value="C"><span>C. Musim kemarau</span></label>
-            <label class="opt"><input type="radio" name="q13" value="D"><span>D. Tidak tahu</span></label>
-          </div>
-        </div>
-
-        <div class="q-block">
-          <span class="q-label"><span class="q-num">14</span>Menurut pendapatmu, apakah ilmu pengetahuan (sains) tentang alam bertentangan dengan ajaran agama Islam?</span>
-          <div class="opt-list">
-            <label class="opt"><input type="radio" name="q14" value="A"><span>A. Tidak bertentangan, karena sains membantu kita memahami betapa rapinya ciptaan Allah</span></label>
-            <label class="opt"><input type="radio" name="q14" value="B"><span>B. Bertentangan, karena agama membahas Tuhan sedangkan sains tidak</span></label>
-            <label class="opt"><input type="radio" name="q14" value="C"><span>C. Sama saja, saya tidak melihat bedanya</span></label>
-            <label class="opt"><input type="radio" name="q14" value="D"><span>D. Belum tahu / masih bingung</span></label>
-          </div>
-        </div>
-
-        <div class="q-block">
-          <label class="q-label" for="q15"><span class="q-num">15</span>Tuliskan 1 contoh kecil di alam sekitar yang menurutmu membuktikan bahwa alam ini tidak mungkin terjadi begitu saja tanpa ada yang mengatur!</label>
-          <input type="text" id="q15" placeholder="Tulis 1 kalimat singkat..." />
-        </div>
-
-        <div class="err-msg" id="err3"></div>
-        <div class="btn-row">
-          <button class="btn btn-secondary" onclick="goStep(2)">← Kembali</button>
-          <button class="btn btn-primary" onclick="goStep(4)">Lanjut Lihat Gambar →</button>
-        </div>
-      </div>
-
-      <!-- STEP 4: BAGIAN B2 VISUAL -->
-      <div class="card hidden" id="step4">
-        <span class="badge badge-blue">Bagian B2 • Curah Pendapat Visual</span>
-        <h2>Amati Pemandangan Ini!</h2>
-
-        <div class="visual-box" aria-label="Ilustrasi bumi dari luar angkasa dengan langit malam penuh bintang, bulan sabit, awan, dan pegunungan">
-          <svg viewBox="0 0 800 380" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#071326"/>
-                <stop offset="60%" stop-color="#0f2c4c"/>
-                <stop offset="100%" stop-color="#175166"/>
-              </linearGradient>
-              <radialGradient id="earthGlow" cx="50%" cy="100%" r="70%">
-                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.55"/>
-                <stop offset="55%" stop-color="#0ea5e9" stop-opacity="0.18"/>
-                <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0"/>
-              </radialGradient>
-              <linearGradient id="earth" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#0e7490"/>
-                <stop offset="50%" stop-color="#0284c7"/>
-                <stop offset="100%" stop-color="#065f46"/>
-              </linearGradient>
-            </defs>
-            <rect width="800" height="380" fill="url(#sky)"/>
-            <rect width="800" height="380" fill="url(#earthGlow)"/>
-            <!-- Stars -->
-            <g fill="#ffffff">
-              <circle cx="70" cy="48" r="1.8" opacity="0.9"/>
-              <circle cx="140" cy="92" r="1.2" opacity="0.7"/>
-              <circle cx="215" cy="40" r="2.1" opacity="0.95"/>
-              <circle cx="290" cy="110" r="1.4" opacity="0.65"/>
-              <circle cx="370" cy="58" r="1.6" opacity="0.85"/>
-              <circle cx="445" cy="30" r="1.3" opacity="0.75"/>
-              <circle cx="520" cy="85" r="2.0" opacity="0.9"/>
-              <circle cx="600" cy="45" r="1.5" opacity="0.8"/>
-              <circle cx="680" cy="95" r="1.8" opacity="0.9"/>
-              <circle cx="745" cy="55" r="1.4" opacity="0.7"/>
-              <circle cx="95" cy="155" r="1.3" opacity="0.6"/>
-              <circle cx="725" cy="145" r="1.5" opacity="0.75"/>
-              <circle cx="330" cy="165" r="1.2" opacity="0.65"/>
-              <circle cx="485" cy="140" r="1.4" opacity="0.7"/>
-              <circle cx="185" cy="135" r="1.1" opacity="0.5"/>
-            </g>
-            <!-- Shooting star -->
-            <line x1="250" y1="68" x2="325" y2="96" stroke="#bae6fd" stroke-width="1.6" stroke-linecap="round" opacity="0.75"/>
-            <circle cx="325" cy="96" r="2.4" fill="#fff"/>
-            <!-- Crescent moon -->
-            <circle cx="645" cy="108" r="32" fill="#fde68a"/>
-            <circle cx="658" cy="100" r="28" fill="#0d2542"/>
-            <!-- Small ringed planet -->
-            <g transform="translate(155,112) rotate(-18)">
-              <ellipse cx="0" cy="0" rx="34" ry="8" fill="none" stroke="#93c5fd" stroke-width="3" opacity="0.65"/>
-              <circle cx="0" cy="0" r="15" fill="#d97706"/>
-              <path d="M -34 0 A 34 8 0 0 0 34 0" fill="none" stroke="#bfdbfe" stroke-width="3" opacity="0.9"/>
-            </g>
-            <!-- Curved Earth horizon -->
-            <ellipse cx="400" cy="495" rx="520" ry="265" fill="url(#earth)"/>
-            <ellipse cx="400" cy="495" rx="520" ry="265" fill="none" stroke="#7dd3fc" stroke-width="6" opacity="0.55"/>
-            <!-- Continents / green silhouettes -->
-            <path d="M 150 285 Q 230 250 315 272 Q 355 282 340 315 Q 280 338 205 325 Z" fill="#10b981" opacity="0.68"/>
-            <path d="M 465 268 Q 555 245 645 278 Q 680 295 625 322 Q 530 328 475 302 Z" fill="#059669" opacity="0.72"/>
-            <!-- Soft clouds -->
-            <g fill="#ffffff" opacity="0.78">
-              <ellipse cx="265" cy="248" rx="46" ry="11"/>
-              <ellipse cx="290" cy="240" rx="28" ry="10"/>
-              <ellipse cx="520" cy="252" rx="52" ry="10"/>
-              <ellipse cx="495" cy="244" rx="25" ry="9"/>
-              <ellipse cx="400" cy="296" rx="68" ry="12" opacity="0.6"/>
-            </g>
-            <!-- Subtle rain lines under left cloud -->
-            <g stroke="#bae6fd" stroke-width="1.4" stroke-dasharray="4 5" opacity="0.65">
-              <line x1="255" y1="262" x2="249" y2="294"/>
-              <line x1="272" y1="262" x2="266" y2="294"/>
-              <line x1="289" y1="262" x2="283" y2="294"/>
-            </g>
-          </svg>
-        </div>
-
-        <div class="q-block" style="border-bottom:none;">
-          <label class="q-label" for="q16"><span class="q-num">16</span>Perhatikan gambar di atas! Apa hal pertama yang terlintas di pikiranmu ketika melihat pemandangan itu?</label>
-          <textarea id="q16" placeholder="Tuliskan 1–2 kalimat dengan bahasamu sendiri..."></textarea>
-        </div>
-
-        <div class="err-msg" id="err4"></div>
-        <div class="btn-row">
-          <button class="btn btn-secondary" onclick="goStep(3)">← Kembali</button>
-          <button class="btn btn-primary" onclick="goStep(5)">Lanjut Refleksi Singkat →</button>
-        </div>
-      </div>
-
-      <!-- STEP 5: BAGIAN C REFLEKSI -->
-      <div class="card hidden" id="step5">
-        <span class="badge badge-green">Bagian C • Refleksi Singkat</span>
-        <h2>Kartu Rasa Ingin Tahu &amp; Sikap Sehari-hari</h2>
-        <p class="subtitle">Langkah terakhir! Ceritakan apa yang ingin kamu pelajari.</p>
-
-        <div class="q-block">
-          <label class="q-label" for="q17"><span class="q-num">17</span>Satu hal tentang alam semesta yang paling ingin kamu ketahui lebih dalam pada bab ini adalah...</label>
-          <input type="text" id="q17" placeholder="Contoh: bagaimana planet tidak saling bertabrakan?" />
-        </div>
-
-        <div class="q-block">
-          <label class="q-label" for="q18"><span class="q-num">18</span>Satu hal yang masih membuatmu bingung atau ragu tentang materi ini adalah...</label>
-          <input type="text" id="q18" placeholder="Tulis saja kalau ada, atau tulis 'belum ada'..." />
-        </div>
-
-        <div class="q-block">
-          <span class="q-label"><span class="q-num">19</span>Jika di kelas atau halaman sekolah ada sampah berserakan atau keran air yang dibiarkan menyala, apa yang biasanya kamu lakukan?</span>
-          <div class="opt-list">
-            <label class="opt"><input type="radio" name="q19" value="Langsung membuang/mematikan sendiri"><span>Langsung membuang/mematikan sendiri meskipun bukan saya yang melakukannya</span></label>
-            <label class="opt"><input type="radio" name="q19" value="Menegur atau kalau disuruh guru"><span>Menegur teman atau mengambil kalau sedang disuruh guru</span></label>
-            <label class="opt"><input type="radio" name="q19" value="Membiarkannya"><span>Membiarkannya karena bukan tugas saya / malas</span></label>
-          </div>
-        </div>
-
-        <div class="q-block" style="border-bottom:none;">
-          <label class="q-label" for="q20"><span class="q-num">20</span>Menurutmu, apa hubungan antara "kagum pada ciptaan Allah" dengan "menjaga kebersihan dan tidak merusak lingkungan"?</label>
-          <textarea id="q20" placeholder="Tuliskan 1 kalimat singkat menurut pendapatmu..."></textarea>
-        </div>
-
-        <div class="err-msg" id="err5"></div>
-        <div class="btn-row">
-          <button class="btn btn-secondary" onclick="goStep(4)">← Kembali</button>
-          <button class="btn btn-primary" id="submitSiswaBtn" onclick="kirimJawabanSiswa()">Kirim Jawaban ✓</button>
-        </div>
-      </div>
-
-      <!-- STEP 6: DONE -->
-      <div class="card hidden center" id="stepDone">
-        <div class="done-icon">🌟</div>
-        <h1>Terima kasih banyak!</h1>
-        <p class="subtitle" id="doneMsg">Jawabanmu sudah tersimpan dengan aman. Sampai jumpa di pelajaran Bab 6 yang seru nanti!</p>
-        <div class="btn-row" style="justify-content:center; margin-top:22px;">
-          <button class="btn btn-secondary" onclick="resetSiswaForm()">Isi untuk Siswa Lain</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= TEACHER VIEW ================= -->
-    <section id="teacherView" class="hidden">
-      <!-- PIN GATE -->
-      <div class="card" id="pinCard" style="max-width:420px; margin:20px auto;">
-        <span class="badge badge-amber">🔒 Khusus Guru</span>
-        <h2 style="margin-top:8px;">Masukkan PIN Guru</h2>
-        <p class="subtitle">Untuk membuka Lembar Observasi Langsung &amp; Rekap Pemetaan Kelas.</p>
-        <div style="margin-top:14px;">
-          <input type="password" id="pinInput" placeholder="Masukkan PIN" onkeydown="if(event.key==='Enter') loginGuru()" />
-        </div>
-        <div class="err-msg" id="pinErr"></div>
-        <div class="btn-row">
-          <button class="btn btn-secondary" onclick="toggleMode()">Kembali ke Siswa</button>
-          <button class="btn btn-primary" onclick="loginGuru()">Masuk</button>
-        </div>
-      </div>
-
-      <!-- TEACHER DASHBOARD -->
-      <div id="teacherDash" class="hidden">
-        <div class="card" style="padding:13px 16px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; background:#f0f8f5; border-color:#b7ded2;">
-          <div>
-            <span class="badge badge-green" id="lockStatusBadge">🔓 Mode Pengaturan Guru (Bebas)</span>
-            <div style="font-size:0.78rem; color:var(--muted); margin-top:4px;" id="lockStatusHint">
-              Selama belum dikunci, Anda bebas bolak-balik Mode Guru &amp; Siswa tanpa ketik PIN ulang.
-            </div>
-          </div>
-          <button class="btn" id="lockForStudentsBtn" onclick="kunciUntukSiswa()" style="min-width:auto; padding:9px 14px; font-size:0.82rem; background:#0d4b3e; color:#fff;">🔒 Kunci untuk Siswa</button>
-        </div>
-        <div class="tabs">
-          <button class="tab-btn active" id="tabObsBtn" onclick="switchTeacherTab('obs')">📝 Observasi Langsung</button>
-          <button class="tab-btn" id="tabRekapBtn" onclick="switchTeacherTab('rekap')">📊 Rekap &amp; Peta Kelas</button>
-        </div>
-
-        <!-- TAB 1: OBSERVASI LANGSUNG -->
-        <div class="card" id="tabObs">
-          <span class="badge badge-blue">Daftar Cek Guru • Skala 1–3</span>
-          <h2 style="margin-top:6px;">Lembar Observasi Langsung Kelas 7</h2>
-          <p class="subtitle">Pilih nama siswa atau ketik manual, lalu tap skor <strong>1 (PB)</strong>, <strong>2 (MB)</strong>, atau <strong>3 (KM)</strong> sambil berkeliling kelas.</p>
-
-          <div style="display:grid; grid-template-columns:2fr 1fr; gap:10px; margin:16px 0;">
-            <div>
-              <label class="q-label" style="margin-bottom:4px; font-size:0.86rem;">Nama Siswa</label>
-              <input type="text" id="obs_nama" list="siswaDatalist" placeholder="Pilih atau ketik nama siswa" oninput="autoFillKelas()" />
-              <datalist id="siswaDatalist"></datalist>
-            </div>
-            <div>
-              <label class="q-label" style="margin-bottom:4px; font-size:0.86rem;">Kelas</label>
-              <input type="text" id="obs_kelas" placeholder="Mis: 7A" />
-            </div>
-          </div>
-
-          <div id="obsAspectsContainer"></div>
-
-          <div class="q-block" style="border-bottom:none;">
-            <label class="q-label" for="obs_catatan">Catatan Anekdot Singkat (Opsional)</label>
-            <textarea id="obs_catatan" placeholder="Contoh: Baru fokus saat lihat video; malu di depan tapi aktif di kelompok..."></textarea>
-          </div>
-
-          <div class="err-msg" id="obsErr"></div>
-          <div id="obsSuccess" class="notice hidden" style="background:#d1fae5; border-color:#6ee7b7; color:#065f46;"></div>
-
-          <div class="btn-row">
-            <button class="btn btn-primary" id="saveObsBtn" onclick="kirimObservasi()">Simpan Observasi Siswa ✓</button>
-          </div>
-        </div>
-
-        <!-- TAB 2: REKAP & PETA KEBUTUHAN -->
-        <div id="tabRekap" class="hidden">
-          <div class="card">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-              <div>
-                <span class="badge badge-green">Otomatis dari Data Kelas</span>
-                <h2 style="margin-top:6px;">Peta Kebutuhan Kelas</h2>
-              </div>
-              <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                <button class="btn btn-secondary" onclick="muatRekap()" style="min-width:auto; padding:8px 14px; font-size:0.82rem;">🔄 Muat Ulang</button>
-                <button class="btn" id="clearDataBtn" onclick="konfirmasiHapusData()" style="min-width:auto; padding:8px 14px; font-size:0.82rem; background:var(--danger-bg); color:var(--danger); border:1px solid #fca5a5;">🗑️ Hapus Data</button>
-              </div>
-            </div>
-
-            <div class="kpi-grid" style="margin-top:14px;">
-              <div class="kpi"><strong id="kpiTotalSiswa">0</strong><span>Siswa Mengisi Angket</span></div>
-              <div class="kpi"><strong id="kpiTotalObs">0</strong><span>Observasi Tercatat</span></div>
-              <div class="kpi"><strong id="kpiKogPenguatan">0</strong><span>Butuh Penguatan</span></div>
-              <div class="kpi"><strong id="kpiKogSiap">0</strong><span>Siap Pengayaan</span></div>
-            </div>
-
-            <h3>Gaya Belajar Paling Dominan #1 (Soal 1)</h3>
-            <div id="gayaBars" style="margin-bottom:14px;"></div>
-            <h3 style="font-size:0.9rem; color:var(--muted);">Skor Dominasi Gabungan (#1=4, #2=3, #3=2, #4=1)</h3>
-            <div id="gayaScoreBars" style="margin-bottom:16px;"></div>
-
-            <h3>Pemetaan Kognitif Iman &amp; Sains (Soal 11–14)</h3>
-            <div id="kogBars" style="margin-bottom:16px;"></div>
-
-            <h3>Rata-Rata Observasi Langsung Guru (Skala 1–3)</h3>
-            <div id="obsBars"></div>
-
-            <div id="quickCueBox" class="notice" style="margin-top:14px;"></div>
-          </div>
-
-          <div class="card">
-            <h3>Pertanyaan &amp; Kebingungan Siswa (Soal 17–18)</h3>
-            <p class="subtitle">Pilih 3 pertanyaan paling menarik untuk pembahasan pemantik di awal pertemuan inti.</p>
-            <div class="table-wrap">
-              <table>
-                <thead><tr><th>Siswa</th><th>Paling Ingin Diketahui (Q17)</th><th>Masih Bingung (Q18)</th></tr></thead>
-                <tbody id="q17Table"></tbody>
-              </table>
-            </div>
-          </div>
-
-          <div class="card">
-            <h3>Daftar Profil Siswa (Hasil Angket &amp; Kuis)</h3>
-            <div class="table-wrap">
-              <table>
-                <thead><tr><th>Nama</th><th>Kelas</th><th>Gaya Belajar</th><th>Perasaan</th><th>Skor (0–4)</th><th>Kategori Kognitif</th><th>Sikap Lingkungan</th></tr></thead>
-                <tbody id="siswaTable"></tbody>
-              </table>
-            </div>
-          </div>
-
-          <div class="card">
-            <h3>Rekap Observasi Langsung Guru</h3>
-            <div class="table-wrap">
-              <table>
-                <thead><tr><th>Nama</th><th>Kelas</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>Rata-rata</th><th>Catatan Anekdot</th></tr></thead>
-                <tbody id="obsTable"></tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <script>
-    // GANTI tulisan di bawah dengan link Apps Script Anda (berakhiran /exec)
-    const API_URL = 'https://script.google.com/macros/s/AKfycbxnYoxqgBo6DIaL6QQtQXHE_EXLCKn7f3XGSuwiNazKwvdTNWkYt6MpUEs2L9oLxfE8/exec';
-
-    if (API_URL.startsWith('https://') && !(window.google && google.script)) {
-      const buat = (ok, gagal) => new Proxy({}, {
-        get(_, nama) {
-          if (nama === 'withSuccessHandler') return f => buat(f, gagal);
-          if (nama === 'withFailureHandler') return f => buat(ok, f);
-          return (...args) => fetch(API_URL, { method: 'POST', body: JSON.stringify({ fn: nama, args }) })
-            .then(r => r.json())
-            .then(j => { if (j.error) throw new Error(j.error); if (ok) ok(j.result); })
-            .catch(e => gagal ? gagal(e) : console.error(e));
-        }
-      });
-      window.google = { script: { get run() { return buat(); } } };
+function tampil() {
+  document.querySelectorAll('.hal').forEach((d, i) => d.hidden = i !== hal);
+  $('awal').hidden = hal !== 0;
+  $('balik').hidden = hal === 0;
+  $('lanjut').hidden = hal === 2;
+  $('kirim').hidden = hal !== 2;
+  kemajuan();
+}
+function kemajuan() {
+  const n = SOAL.filter((_, i) => jawaban(i + 1)).length;
+  $('bilah').value = n;
+  $('langkah').textContent = `Bagian ${hal + 1} dari 3, ${n} dari 25 soal terjawab`;
+}
+// Tandai soal pertama yang belum lengkap di rentang a sampai z
+function lengkap(a, z) {
+  document.querySelectorAll('.kurang').forEach(e => e.classList.remove('kurang'));
+  if (!$('nama').value.trim() || !$('kelas').value) {
+    hal = 0; tampil(); info('Isi nama dan kelas terlebih dahulu.'); return false;
+  }
+  for (let n = a; n <= z; n++) {
+    const v = jawaban(n);
+    const belum = (SOAL[n - 1][0] !== 't' && !v) || /Lainnya: (;|$)/.test(v) || (n === 15 && urutan.length < 1);
+    if (belum) {
+      hal = HAL.findIndex(([x, y]) => n >= x && n <= y); tampil();
+      const k = $('t' + n).closest('.kartu');
+      k.classList.add('kurang'); k.scrollIntoView({block:'center'});
+      $('pesan').hidden = true;
+      $('langkah').textContent = `Soal nomor ${n} belum lengkap.`;
+      return false;
     }
-  </script>
+  }
+  return true;
+}
 
-  <script>
-    const IS_GAS = (typeof google !== 'undefined' && google.script && google.script.run);
-    let currentPin = '';
-    let teacherMode = false;
-    let teacherSessionActive = false;
-    let studentLocked = false;
-    let secretTapCount = 0;
-    let secretTapTimer = null;
-    let cachedSiswaForObs = [];
-    let q1Order = [];
+function jawaban(n) {
+  if (SOAL[n - 1][0] === 'u') return urutan.join(' > ');
+  if (SOAL[n - 1][0] === 't') return document.querySelector(`[name=q${n}]`).value.trim();
+  return [...document.querySelectorAll(`[name=q${n}]:checked`)]
+    .map(e => e.value === LAIN ? 'Lainnya: ' + $('lain' + n).value.trim() : e.value).join('; ');
+}
 
-    const OBS_ASPECTS = [
-      {
-        key: 'a', label: 'A. Kebutuhan Media Visual / Konkret',
-        d1: '1 (PB): Tampak melamun/bingung saat penjelasan lisan; baru fokus setelah lihat gambar/benda nyata.',
-        d2: '2 (MB): Cukup fokus penjelasan singkat, cepat bosan tanpa gambar atau contoh dekat.',
-        d3: '3 (KM): Tetap fokus baik lewat lisan maupun visual, mudah menangkap konsep.'
-      },
-      {
-        key: 'b', label: 'B. Menghubungkan Ayat/Iman dengan Contoh Alam',
-        d1: '1 (PB): Memandang fenomena alam sebatas kejadian biasa; sulit menyebut contoh nyata.',
-        d2: '2 (MB): Bisa menyebut contoh alam setelah diberi petunjuk atau dipancing gambar.',
-        d3: '3 (KM): Mampu menjelaskan spontan hubungan keteraturan alam dengan kekuasaan Allah SWT.'
-      },
-      {
-        key: 'c', label: 'C. Adaptasi Sosial & Keberanian Bertanya',
-        d1: '1 (PB): Diam menunduk, canggung di kelompok, atau hanya berbisik ke teman.',
-        d2: '2 (MB): Mau berdiskusi di kelompok kecil, masih ragu bicara ke seluruh kelas.',
-        d3: '3 (KM): Aktif bertanya/berkomentar sopan dan membantu teman yang masih malu.'
-      },
-      {
-        key: 'd', label: 'D. Rasa Ingin Tahu & Berpikir Kritis',
-        d1: '1 (PB): Hanya menerima informasi tanpa reaksi atau pertanyaan.',
-        d2: '2 (MB): Sesekali menanggapi dengan rasa kagum sederhana atau pertanyaan pendek.',
-        d3: '3 (KM): Mengajukan pertanyaan "mengapa/bagaimana" tentang keteraturan alam dan hikmahnya.'
-      },
-      {
-        key: 'e', label: 'E. Kepedulian Lingkungan Kelas (Akhlak / Tadabbur)',
-        d1: '1 (PB): Membiarkan sampah di sekitar meja atau tidak merapikan kursi/alat belajar.',
-        d2: '2 (MB): Menjaga kebersihan meja sendiri dan merapikan setelah diingatkan guru.',
-        d3: '3 (KM): Berinisiatif menjaga kerapian/kebersihan kelas tanpa disuruh.'
-      }
-    ];
+function tandaiUrutan() {
+  document.querySelectorAll('.urut').forEach(b => {
+    const i = urutan.indexOf(b.dataset.v);
+    b.textContent = (i < 0 ? '' : (i + 1) + '. ') + b.dataset.v;
+  });
+}
 
-    // Local preview mock data (only used when opened outside Google Apps Script)
-    function initPreviewStorage() {
-      if (IS_GAS) return;
-      document.getElementById('previewBanner').classList.remove('hidden');
-      if (!localStorage.getItem('pabp_siswa_mock')) {
-        const samples = [
-          {
-            waktu: 'Contoh', nama: 'Siti Aisyah', kelas: '7A',
-            gaya: '1. Visual > 2. Auditori > 3. Kinestetik > 4. Membaca/Menulis', minat: 'Bintang, bulan, planet, dan luar angkasa',
-            perasaan: 'Senang dan bersemangat', sikapBingung: 'Bertanya pelan-pelan ke teman sebangku',
-            asalSekolah: 'SD Umum + TPQ/Madrasah Diniyah', alamSekitar: 'Sawah dan sungai',
-            reaksiFenomena: 'Langsung mengaitkan ke Allah', skorKognitif: 4, kategoriKognitif: 'Siap Pengayaan',
-            q15: 'Matahari terbit tepat waktu setiap pagi', q16: 'Masya Allah luas sekali bumi dan langit.',
-            q17: 'Bagaimana planet tidak saling bertabrakan?', q18: 'Belum ada',
-            q19: 'Langsung membuang/mematikan sendiri', q20: 'Merawat alam adalah tanda syukur.'
-          },
-          {
-            waktu: 'Contoh', nama: 'Rizky Pratama', kelas: '7A',
-            gaya: '1. Kinestetik > 2. Visual > 3. Auditori > 4. Membaca/Menulis', minat: 'Hujan, petir, dan pelangi',
-            perasaan: 'Agak lelah atau mengantuk', sikapBingung: 'Diam saja karena malu/takut salah',
-            asalSekolah: 'SD Umum (tanpa les agama/TPQ)', alamSekitar: 'Jalanan kota dan kebun',
-            reaksiFenomena: 'Ingin tahu penjelasan ilmiahnya', skorKognitif: 2, kategoriKognitif: 'Berkembang',
-            q15: 'Hujan turun tidak sekaligus tumpah', q16: 'Keren ada awan dan bulan di satu gambar.',
-            q17: 'Bagaimana awan bisa menahan air yang berat?', q18: 'Hubungan sains dengan ayat Al-Quran',
-            q19: 'Menegur atau kalau disuruh guru', q20: 'Supaya lingkungan tetap bersih.'
-          }
-        ];
-        localStorage.setItem('pabp_siswa_mock', JSON.stringify(samples));
-      }
-      if (!localStorage.getItem('pabp_obs_mock')) {
-        const obsSamples = [
-          { waktu: 'Contoh', nama: 'Siti Aisyah', kelas: '7A', a: 3, b: 3, c: 2, d: 3, e: 3, rata: 2.8, catatan: 'Kritis dan suka menggambar.' }
-        ];
-        localStorage.setItem('pabp_obs_mock', JSON.stringify(obsSamples));
-      }
-    }
-
-    // Highlight selected radio/checkbox cards nicely
-    document.addEventListener('change', (e) => {
-      if (e.target.type === 'radio') {
-        const name = e.target.name;
-        document.querySelectorAll(`input[name="${name}"]`).forEach(inp => {
-          const parent = inp.closest('.opt');
-          if (parent) parent.classList.toggle('selected', inp.checked);
-        });
-        if (name === 'q5') {
-          const extra = document.getElementById('q5_lainnya');
-          extra.classList.toggle('hidden', e.target.value !== 'Lainnya');
-        }
-      } else if (e.target.type === 'checkbox') {
-        const parent = e.target.closest('.opt');
-        if (parent) parent.classList.toggle('selected', e.target.checked);
-      }
+// Draf disimpan di perangkat agar tidak hilang saat halaman dimuat ulang
+function simpanDraf() {
+  const d = {nama:$('nama').value, kelas:$('kelas').value, urutan, isi:{}};
+  document.querySelectorAll('#soal input, #soal textarea').forEach((e, i) => {
+    const kunci = e.id || e.name + '|' + e.value;
+    if (e.type === 'radio' || e.type === 'checkbox') { if (e.checked) d.isi[kunci] = 1; }
+    else d.isi[e.id || e.name] = e.value;
+  });
+  try { localStorage.setItem('draf_v2', JSON.stringify(d)); } catch (e) {}
+}
+function muatDraf() {
+  try {
+    const d = JSON.parse(localStorage.getItem('draf_v2'));
+    if (!d) return;
+    $('nama').value = d.nama; $('kelas').value = d.kelas; urutan = d.urutan;
+    document.querySelectorAll('#soal input, #soal textarea').forEach(e => {
+      if (e.type === 'radio' || e.type === 'checkbox') e.checked = !!d.isi[e.name + '|' + e.value];
+      else e.value = d.isi[e.id || e.name] || '';
     });
+    tandaiUrutan();
+  } catch (e) {}
+}
 
-    function toggleQ1Rank(btn) {
-      const val = btn.getAttribute('data-val');
-      const idx = q1Order.indexOf(val);
-      if (idx >= 0) {
-        q1Order.splice(idx, 1);
-      } else if (q1Order.length < 4) {
-        q1Order.push(val);
-      }
-      renderQ1RankUI();
-    }
+$('soal').onclick = e => {
+  const v = e.target.dataset.v;
+  if (!v) return;
+  urutan = urutan.includes(v) ? urutan.filter(x => x !== v) : [...urutan, v];
+  tandaiUrutan(); simpanDraf(); kemajuan();
+};
+$('siswa').oninput = e => {
+  simpanDraf(); kemajuan();
+  e.target.closest('.kartu')?.classList.remove('kurang');
+};
+$('lanjut').onclick = () => {
+  if (!lengkap(...HAL[hal])) return;
+  info(''); hal++; tampil(); scrollTo(0, 0);
+};
+$('balik').onclick = () => { info(''); hal--; tampil(); scrollTo(0, 0); };
+$('baru').onclick = () => location.reload();
+$('pin').onkeydown = e => { if (e.key === 'Enter') $('login').click(); };
 
-    function resetQ1Rank() {
-      q1Order = [];
-      renderQ1RankUI();
-    }
+$('kirim').onclick = async () => {
+  const data = {nama:$('nama').value.trim(), kelas:$('kelas').value, j:SOAL.map((_, i) => jawaban(i + 1))};
+  if (!lengkap(1, 25) || !confirm('Kirim jawaban sekarang? Setelah dikirim tidak bisa diubah.')) return;
+  $('kirim').disabled = true; info('Menyimpan…');
+  try {
+    await api('simpanJawaban', data);
+    try { localStorage.removeItem('draf_v2'); } catch (e) {}
+    terkirim = true;
+    $('siswa').hidden = true; $('selesai').hidden = false; info('');
+  } catch (e) { info('Gagal menyimpan: ' + e.message); $('kirim').disabled = false; }
+};
 
-    function renderQ1RankUI() {
-      document.querySelectorAll('#q1RankList .opt').forEach(btn => {
-        const val = btn.getAttribute('data-val');
-        const idx = q1Order.indexOf(val);
-        const badge = btn.querySelector('.rank-badge');
-        if (idx >= 0) {
-          btn.classList.add('ranked');
-          badge.textContent = '#' + (idx + 1);
-        } else {
-          btn.classList.remove('ranked');
-          badge.textContent = '-';
-        }
-      });
-      const prev = document.getElementById('q1RankPreview');
-      if (q1Order.length === 0) {
-        prev.innerHTML = 'Urutan saat ini: <em>belum dipilih (0/4)</em>';
-      } else {
-        prev.innerHTML = 'Urutan: <strong>' + q1Order.map((v, i) => '#' + (i + 1) + ' ' + v).join(' → ') + '</strong> (' + q1Order.length + '/4)';
-      }
-    }
+/* ===== Guru ===== */
+const RUBRIK = ['Kelancaran','Makhraj huruf','Harakat dan panjang pendek','Bacaan gunnah'];
+const AMATAN = ['Perlu media konkret','Mengaitkan iman dengan alam','Keberanian bertanya','Rasa ingin tahu','Peduli lingkungan'];
+const pilih = (id, label) => `<label>${label}<select id="${id}"><option value="">Pilih skor</option><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></label>`;
+$('rubrik').innerHTML = '<p>Rubrik membaca (1 = perlu bimbingan, 3 = baik)</p>' + RUBRIK.map((r, i) => pilih('b' + i, r)).join('');
+$('amatan').innerHTML = '<p>Observasi (1 = perlu bimbingan, 2 = mulai berkembang, 3 = konsisten)</p>' + AMATAN.map((r, i) => pilih('a' + i, r)).join('');
 
-    function getQ1Formatted() {
-      return q1Order.map((v, i) => (i + 1) + '. ' + v).join(' > ');
-    }
+$('mode').onclick = () => {
+  const keGuru = $('guru').hidden;
+  $('guru').hidden = !keGuru; $('siswa').hidden = keGuru || terkirim; $('selesai').hidden = keGuru || !terkirim; info('');
+  $('mode').textContent = keGuru ? 'Mode Siswa' : 'Mode Guru';
+  if (!keGuru) { pin = ''; $('pin').value = ''; $('masuk').hidden = false; $('dasbor').hidden = true; $('profil').innerHTML = $('ringkas').innerHTML = ''; }
+};
 
-    function showErr(id, msg) {
-      const el = document.getElementById(id);
-      if (!msg) { el.style.display = 'none'; el.textContent = ''; return; }
-      el.textContent = msg;
-      el.style.display = 'block';
-    }
+async function muat() {
+  const d = await api('getRekap', pin);
+  $('daftar').innerHTML = d.map(s => `<option value="${esc(s.nama)}">${esc(s.kelas)}</option>`).join('');
+  $('ringkas').innerHTML = `<p>${d.length} siswa. Perlu bimbingan: ` + [0,1,2,3].map(i =>
+    `TP 6.${i + 1} = ${d.filter(s => s.tp[i] === 'Perlu bimbingan').length}`).join(', ') + '.</p>';
+  $('profil').innerHTML = '<table><tr><th>Siswa</th><th>TP 6.1</th><th>TP 6.2</th><th>TP 6.3</th><th>TP 6.4</th><th>Minat dan kondisi</th><th>Saran strategi</th></tr>' +
+    d.map(s => `<tr><td>${esc(s.nama)}<br>${esc(s.kelas)}</td>${s.tp.map(t => `<td>${t}</td>`).join('')}<td>${s.profil.map(esc).join('<br>')}</td><td>${s.saran.map(esc).join('<br>')}</td></tr>`).join('') + '</table>';
+}
+const jalankan = async (f, sukses) => { try { info('Memproses…'); await f(); info(sukses || ''); } catch (e) { info(e.message); } };
 
-    function getRadio(name) {
-      const el = document.querySelector(`input[name="${name}"]:checked`);
-      return el ? el.value : '';
-    }
+$('login').onclick = () => jalankan(async () => {
+  pin = $('pin').value;
+  await muat();
+  $('masuk').hidden = true; $('dasbor').hidden = false;
+});
+$('muat').onclick = () => jalankan(muat);
+function identitas() {
+  const s = {nama:$('o_nama').value.trim(), kelas:$('o_kelas').value.trim().toUpperCase()};
+  if (!s.nama || !s.kelas) throw new Error('Isi nama dan kelas siswa.');
+  return s;
+}
+function skor(awalan, n) {
+  const a = [...Array(n)].map((_, i) => Number($(awalan + i).value));
+  if (a.includes(0)) throw new Error('Lengkapi semua skor.');
+  return a;
+}
+$('s_baca').onclick = () => jalankan(async () => {
+  await api('simpanBaca', {...identitas(), nilai:skor('b', 4)}, pin);
+  await muat();
+}, 'Cek membaca tersimpan.');
+$('s_obs').onclick = () => jalankan(async () => {
+  await api('simpanObservasi', {...identitas(), nilai:skor('a', 5), catatan:$('catatan').value}, pin);
+}, 'Observasi tersimpan.');
+$('hapus').onclick = () => {
+  if (confirm('Salin semua data ke tab arsip, lalu kosongkan?')) jalankan(async () => { await api('arsipkan', pin); await muat(); }, 'Data diarsipkan.');
+};
 
-    function goStep(target) {
-      // Lightweight validation on forward steps
-      if (target === 1) {
-        if (!document.getElementById('s_nama').value.trim() || !document.getElementById('s_kelas').value.trim()) {
-          return showErr('err0', 'Silakan isi Nama Lengkap dan Kelas terlebih dahulu ya.');
-        }
-        showErr('err0', '');
-      }
-      if (target === 2) {
-        if (q1Order.length < 4 || !getRadio('q3') || !getRadio('q4')) {
-          return showErr('err1', 'Mohon urutkan semua 4 pilihan pada pertanyaan 1, lalu lengkapi pertanyaan 3 dan 4.');
-        }
-        showErr('err1', '');
-      }
-      if (target === 3) {
-        if (!getRadio('q5') || !getRadio('q7') || !getRadio('q8')) {
-          return showErr('err2', 'Mohon lengkapi pilihan pada pertanyaan 5, 7, dan 8.');
-        }
-        showErr('err2', '');
-      }
-      if (target === 4) {
-        if (!getRadio('q11') || !getRadio('q12') || !getRadio('q13') || !getRadio('q14')) {
-          return showErr('err3', 'Mohon pilih satu jawaban pada pertanyaan 11–14.');
-        }
-        showErr('err3', '');
-      }
-      if (target === 5) {
-        if (!document.getElementById('q16').value.trim()) {
-          return showErr('err4', 'Tuliskan dulu 1 kalimat apa yang terlintas di pikiranmu dari gambar di atas.');
-        }
-        showErr('err4', '');
-      }
-
-      ['step0','step1','step2','step3','step4','step5','stepDone'].forEach(id => {
-        document.getElementById(id).classList.add('hidden');
-      });
-      document.getElementById(`step${target}`).classList.remove('hidden');
-
-      const prog = document.getElementById('progressWrap');
-      if (target >= 1 && target <= 5) {
-        prog.classList.remove('hidden');
-        const pct = Math.round((target / 5) * 100);
-        document.getElementById('stepLabel').textContent = `Langkah ${target} dari 5`;
-        document.getElementById('stepPct').textContent = `${pct}%`;
-        document.getElementById('progressFill').style.width = `${pct}%`;
-      } else {
-        prog.classList.add('hidden');
-      }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function collectSiswaPayload() {
-      const q2 = Array.from(document.querySelectorAll('input[name="q2"]:checked')).map(i => i.value);
-      return {
-        nama: document.getElementById('s_nama').value.trim(),
-        kelas: document.getElementById('s_kelas').value.trim(),
-        q1: getQ1Formatted(),
-        q2,
-        q3: getRadio('q3'),
-        q4: getRadio('q4'),
-        q5: getRadio('q5'),
-        q5_lainnya: document.getElementById('q5_lainnya').value.trim(),
-        q6: document.getElementById('q6').value.trim(),
-        q7: getRadio('q7'),
-        q8: getRadio('q8'),
-        q9: document.getElementById('q9').value.trim(),
-        q10: document.getElementById('q10').value.trim(),
-        q11: getRadio('q11'),
-        q12: getRadio('q12'),
-        q13: getRadio('q13'),
-        q14: getRadio('q14'),
-        q15: document.getElementById('q15').value.trim(),
-        q16: document.getElementById('q16').value.trim(),
-        q17: document.getElementById('q17').value.trim(),
-        q18: document.getElementById('q18').value.trim(),
-        q19: getRadio('q19'),
-        q20: document.getElementById('q20').value.trim()
-      };
-    }
-
-    function kirimJawabanSiswa() {
-      if (!getRadio('q19')) {
-        return showErr('err5', 'Mohon pilih salah satu jawaban pada pertanyaan 19.');
-      }
-      showErr('err5', '');
-      const payload = collectSiswaPayload();
-      const btn = document.getElementById('submitSiswaBtn');
-      btn.disabled = true;
-      btn.textContent = 'Menyimpan...';
-
-      if (IS_GAS) {
-        google.script.run
-          .withSuccessHandler(() => {
-            btn.disabled = false;
-            btn.textContent = 'Kirim Jawaban ✓';
-            showDone();
-          })
-          .withFailureHandler((err) => {
-            btn.disabled = false;
-            btn.textContent = 'Kirim Jawaban ✓';
-            showErr('err5', 'Gagal menyimpan: ' + err.message);
-          })
-          .simpanJawabanSiswa(payload);
-      } else {
-        // Local simulation
-        let skor = 0;
-        if (payload.q11 === 'A') skor++;
-        if (payload.q12 === 'A') skor++;
-        if (payload.q13 === 'A') skor++;
-        if (payload.q14 === 'A') skor++;
-        const kat = skor === 4 ? 'Siap Pengayaan' : (skor >= 2 ? 'Berkembang' : 'Butuh Penguatan Dasar');
-        const list = JSON.parse(localStorage.getItem('pabp_siswa_mock') || '[]');
-        list.push({
-          waktu: 'Baru saja', nama: payload.nama, kelas: payload.kelas,
-          gaya: payload.q1, minat: payload.q2.join('; '), perasaan: payload.q3,
-          sikapBingung: payload.q4, asalSekolah: payload.q5, alamSekitar: payload.q6,
-          reaksiFenomena: payload.q7, skorKognitif: skor, kategoriKognitif: kat,
-          q15: payload.q15, q16: payload.q16, q17: payload.q17, q18: payload.q18,
-          q19: payload.q19, q20: payload.q20
-        });
-        localStorage.setItem('pabp_siswa_mock', JSON.stringify(list));
-        btn.disabled = false;
-        btn.textContent = 'Kirim Jawaban ✓';
-        showDone();
-      }
-    }
-
-    function showDone() {
-      ['step0','step1','step2','step3','step4','step5'].forEach(id => document.getElementById(id).classList.add('hidden'));
-      document.getElementById('progressWrap').classList.add('hidden');
-      document.getElementById('stepDone').classList.remove('hidden');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function resetSiswaForm() {
-      document.querySelectorAll('#studentView input[type="text"], #studentView textarea').forEach(el => el.value = '');
-      document.querySelectorAll('#studentView input[type="radio"], #studentView input[type="checkbox"]').forEach(el => {
-        el.checked = false;
-        const p = el.closest('.opt');
-        if (p) p.classList.remove('selected');
-      });
-      resetQ1Rank();
-      document.getElementById('q5_lainnya').classList.add('hidden');
-      goStep(0);
-    }
-
-    /* ================= TEACHER LOGIC ================= */
-    function applyLockUI() {
-      const modeBtn = document.getElementById('modeToggleBtn');
-      if (studentLocked && !teacherSessionActive && !teacherMode) {
-        modeBtn.classList.add('hidden');
-      } else {
-        modeBtn.classList.remove('hidden');
-      }
-      const badge = document.getElementById('lockStatusBadge');
-      const hint = document.getElementById('lockStatusHint');
-      if (badge && hint) {
-        if (studentLocked) {
-          badge.className = 'badge badge-amber';
-          badge.textContent = '🔒 Terkunci untuk Siswa';
-          hint.textContent = 'Tombol Mode Guru disembunyikan di layar siswa (ketuk ikon 🌌 3x untuk masuk lagi).';
-        } else {
-          badge.className = 'badge badge-green';
-          badge.textContent = '🔓 Mode Pengaturan Guru (Bebas)';
-          hint.textContent = 'Selama belum dikunci, Anda bebas bolak-balik Mode Guru & Siswa tanpa ketik PIN ulang.';
-        }
-      }
-    }
-
-    function handleSecretTap() {
-      if (!studentLocked || teacherMode) return;
-      secretTapCount++;
-      clearTimeout(secretTapTimer);
-      secretTapTimer = setTimeout(() => { secretTapCount = 0; }, 1400);
-      if (secretTapCount >= 3) {
-        secretTapCount = 0;
-        openTeacherGate();
-      }
-    }
-
-    function openTeacherGate() {
-      teacherMode = true;
-      document.getElementById('studentView').classList.add('hidden');
-      document.getElementById('teacherView').classList.remove('hidden');
-      if (teacherSessionActive) {
-        document.getElementById('pinCard').classList.add('hidden');
-        document.getElementById('teacherDash').classList.remove('hidden');
-      } else {
-        document.getElementById('pinCard').classList.remove('hidden');
-        document.getElementById('teacherDash').classList.add('hidden');
-        document.getElementById('pinInput').value = '';
-      }
-      document.getElementById('modeToggleBtn').textContent = '🎒 Mode Siswa';
-      applyLockUI();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function toggleMode() {
-      if (!teacherMode) {
-        if (studentLocked && !teacherSessionActive) return;
-        openTeacherGate();
-      } else {
-        teacherMode = false;
-        document.getElementById('studentView').classList.remove('hidden');
-        document.getElementById('teacherView').classList.add('hidden');
-        document.getElementById('modeToggleBtn').textContent = '👩‍🏫 Mode Guru';
-        applyLockUI();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-    }
-
-    function kunciUntukSiswa() {
-      const ok = confirm('Kunci aplikasi untuk siswa sekarang?\n\n• Tombol "Mode Guru" akan disembunyikan.\n• Untuk membuka Mode Guru kembali, ketuk ikon 🌌 (pojok kiri atas) 3 kali lalu masukkan PIN Guru.');
-      if (!ok) return;
-
-      const finishLock = () => {
-        studentLocked = true;
-        teacherSessionActive = false;
-        currentPin = '';
-        teacherMode = false;
-        document.getElementById('teacherView').classList.add('hidden');
-        document.getElementById('studentView').classList.remove('hidden');
-        document.getElementById('modeToggleBtn').textContent = '👩‍🏫 Mode Guru';
-        applyLockUI();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      };
-
-      if (IS_GAS) {
-        google.script.run
-          .withSuccessHandler(finishLock)
-          .withFailureHandler(err => alert('Gagal mengunci aplikasi: ' + err.message))
-          .setAppLockStatus(true, currentPin);
-      } else {
-        localStorage.setItem('pabp_student_locked', 'true');
-        finishLock();
-      }
-    }
-
-    function renderObsAspects() {
-      const wrap = document.getElementById('obsAspectsContainer');
-      wrap.innerHTML = OBS_ASPECTS.map(item => `
-        <div class="obs-aspect">
-          <div class="obs-title">${item.label}</div>
-          <div class="score-btns">
-            <label class="score-opt" id="lbl_${item.key}_1" onclick="setObsScore('${item.key}', 1)">
-              <input type="radio" name="obs_${item.key}" value="1" />
-              <strong>1 • PB</strong><span>Perlu Bimbingan</span>
-            </label>
-            <label class="score-opt" id="lbl_${item.key}_2" onclick="setObsScore('${item.key}', 2)">
-              <input type="radio" name="obs_${item.key}" value="2" />
-              <strong>2 • MB</strong><span>Mulai Berkembang</span>
-            </label>
-            <label class="score-opt" id="lbl_${item.key}_3" onclick="setObsScore('${item.key}', 3)">
-              <input type="radio" name="obs_${item.key}" value="3" />
-              <strong>3 • KM</strong><span>Konsisten</span>
-            </label>
-          </div>
-          <div class="obs-desc">
-            ${item.d1}<br>${item.d2}<br>${item.d3}
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function setObsScore(key, val) {
-      [1, 2, 3].forEach(n => {
-        const lbl = document.getElementById(`lbl_${key}_${n}`);
-        lbl.classList.remove('active-1', 'active-2', 'active-3');
-      });
-      document.getElementById(`lbl_${key}_${val}`).classList.add(`active-${val}`);
-      document.querySelector(`input[name="obs_${key}"][value="${val}"]`).checked = true;
-    }
-
-    function loginGuru() {
-      const pin = document.getElementById('pinInput').value.trim();
-      showErr('pinErr', '');
-      if (IS_GAS) {
-        google.script.run
-          .withSuccessHandler(ok => {
-            if (ok) {
-              currentPin = pin;
-              openTeacherDash();
-            } else {
-              showErr('pinErr', 'PIN salah. Coba lagi.');
-            }
-          })
-          .verifyTeacherPin(pin);
-      } else {
-        if (pin === '1234') {
-          currentPin = pin;
-          openTeacherDash();
-        } else {
-          showErr('pinErr', 'PIN salah. Untuk uji coba, gunakan PIN: 1234');
-        }
-      }
-    }
-
-    function openTeacherDash() {
-      teacherSessionActive = true;
-      studentLocked = false;
-      if (IS_GAS) {
-        google.script.run.setAppLockStatus(false, currentPin);
-      } else {
-        localStorage.setItem('pabp_student_locked', 'false');
-      }
-      document.getElementById('pinCard').classList.add('hidden');
-      document.getElementById('teacherDash').classList.remove('hidden');
-      applyLockUI();
-      renderObsAspects();
-      muatRekap();
-    }
-
-    function switchTeacherTab(tab) {
-      const isObs = tab === 'obs';
-      document.getElementById('tabObs').classList.toggle('hidden', !isObs);
-      document.getElementById('tabRekap').classList.toggle('hidden', isObs);
-      document.getElementById('tabObsBtn').classList.toggle('active', isObs);
-      document.getElementById('tabRekapBtn').classList.toggle('active', !isObs);
-      if (!isObs) muatRekap();
-    }
-
-    function autoFillKelas() {
-      const val = document.getElementById('obs_nama').value.trim().toLowerCase();
-      const hit = cachedSiswaForObs.find(s => s.nama.toLowerCase() === val);
-      if (hit && hit.kelas) document.getElementById('obs_kelas').value = hit.kelas;
-    }
-
-    function kirimObservasi() {
-      const nama = document.getElementById('obs_nama').value.trim();
-      const kelas = document.getElementById('obs_kelas').value.trim();
-      const scores = {};
-      for (const a of OBS_ASPECTS) {
-        const checked = document.querySelector(`input[name="obs_${a.key}"]:checked`);
-        if (!checked) return showErr('obsErr', `Mohon pilih skor 1–3 untuk "${a.label}".`);
-        scores[a.key] = Number(checked.value);
-      }
-      if (!nama || !kelas) return showErr('obsErr', 'Silakan isi Nama Siswa dan Kelas.');
-      showErr('obsErr', '');
-
-      const payload = {
-        nama, kelas,
-        a: scores.a, b: scores.b, c: scores.c, d: scores.d, e: scores.e,
-        catatan: document.getElementById('obs_catatan').value.trim()
-      };
-
-      const btn = document.getElementById('saveObsBtn');
-      btn.disabled = true;
-      btn.textContent = 'Menyimpan...';
-
-      const onSuccess = () => {
-        btn.disabled = false;
-        btn.textContent = 'Simpan Observasi Siswa ✓';
-        const s = document.getElementById('obsSuccess');
-        s.textContent = `✓ Observasi untuk ${nama} (${kelas}) berhasil disimpan!`;
-        s.classList.remove('hidden');
-        document.getElementById('obs_nama').value = '';
-        document.getElementById('obs_catatan').value = '';
-        renderObsAspects();
-        muatRekap();
-        setTimeout(() => s.classList.add('hidden'), 3500);
-      };
-
-      if (IS_GAS) {
-        google.script.run
-          .withSuccessHandler(onSuccess)
-          .withFailureHandler(err => {
-            btn.disabled = false;
-            btn.textContent = 'Simpan Observasi Siswa ✓';
-            showErr('obsErr', 'Gagal menyimpan: ' + err.message);
-          })
-          .simpanObservasiGuru(payload, currentPin);
-      } else {
-        const obsList = JSON.parse(localStorage.getItem('pabp_obs_mock') || '[]');
-        const avg = ((payload.a + payload.b + payload.c + payload.d + payload.e) / 5).toFixed(2);
-        obsList.push({ waktu: 'Baru saja', ...payload, rata: Number(avg) });
-        localStorage.setItem('pabp_obs_mock', JSON.stringify(obsList));
-        onSuccess();
-      }
-    }
-
-    function muatRekap() {
-      if (IS_GAS) {
-        google.script.run
-          .withSuccessHandler(renderRekap)
-          .withFailureHandler(err => alert('Gagal memuat rekap: ' + err.message))
-          .getRekapGuru(currentPin);
-      } else {
-        const sList = JSON.parse(localStorage.getItem('pabp_siswa_mock') || '[]');
-        const oList = JSON.parse(localStorage.getItem('pabp_obs_mock') || '[]');
-        const gayaBelajar = { Visual: 0, Auditori: 0, Kinestetik: 0, 'Membaca/Menulis': 0 };
-        const gayaSkor = { Visual: 0, Auditori: 0, Kinestetik: 0, 'Membaca/Menulis': 0 };
-        const kognitif = { 'Butuh Penguatan Dasar': 0, Berkembang: 0, 'Siap Pengayaan': 0 };
-        const adaptasiSosial = {};
-        const pertanyaanMenarik = [];
-        sList.forEach(item => {
-          const gStr = String(item.gaya || '');
-          if (gStr.includes('>')) {
-            gStr.split('>').forEach((part, idx) => {
-              const p = part.trim();
-              const pts = Math.max(0, 4 - idx);
-              let key = '';
-              if (p.includes('Visual')) key = 'Visual';
-              else if (p.includes('Auditori')) key = 'Auditori';
-              else if (p.includes('Kinestetik')) key = 'Kinestetik';
-              else if (p.includes('Membaca')) key = 'Membaca/Menulis';
-              if (key) {
-                if (idx === 0) gayaBelajar[key]++;
-                gayaSkor[key] += pts;
-              }
-            });
-          } else {
-            if (gStr.includes('Visual')) { gayaBelajar.Visual++; gayaSkor.Visual += 4; }
-            else if (gStr.includes('Auditori')) { gayaBelajar.Auditori++; gayaSkor.Auditori += 4; }
-            else if (gStr.includes('Kinestetik')) { gayaBelajar.Kinestetik++; gayaSkor.Kinestetik += 4; }
-            else if (gStr.includes('Membaca')) { gayaBelajar['Membaca/Menulis']++; gayaSkor['Membaca/Menulis'] += 4; }
-          }
-          if (kognitif[item.kategoriKognitif] !== undefined) kognitif[item.kategoriKognitif]++;
-          if (item.sikapBingung) adaptasiSosial[item.sikapBingung] = (adaptasiSosial[item.sikapBingung] || 0) + 1;
-          if (item.q17 || item.q18) pertanyaanMenarik.push({ nama: item.nama, kelas: item.kelas, inginTahu: item.q17, bingung: item.q18 });
-        });
-        let sA=0, sB=0, sC=0, sD=0, sE=0;
-        oList.forEach(o => { sA+=o.a; sB+=o.b; sC+=o.c; sD+=o.d; sE+=o.e; });
-        const n = oList.length;
-        renderRekap({
-          totalSiswa: sList.length, totalObservasi: n,
-          gayaBelajar, gayaSkor, kognitif, adaptasiSosial, pertanyaanMenarik,
-          siswaList: sList, obsList: oList,
-          obsAvg: n ? { a:(sA/n).toFixed(2), b:(sB/n).toFixed(2), c:(sC/n).toFixed(2), d:(sD/n).toFixed(2), e:(sE/n).toFixed(2) } : {a:'0',b:'0',c:'0',d:'0',e:'0'}
-        });
-      }
-    }
-
-    function renderBars(elId, obj, total, maxFixed) {
-      const el = document.getElementById(elId);
-      const entries = Object.entries(obj);
-      if (!entries.length) { el.innerHTML = '<p class="subtitle">Belum ada data.</p>'; return; }
-      el.innerHTML = entries.map(([label, val]) => {
-        const num = Number(val) || 0;
-        const pct = maxFixed ? Math.round((num / maxFixed) * 100) : (total ? Math.round((num / total) * 100) : 0);
-        const rightText = maxFixed ? `${num} / ${maxFixed}` : `${num} siswa (${pct}%)`;
-        return `
-          <div class="bar-row">
-            <div class="bar-label"><span>${label}</span><span>${rightText}</span></div>
-            <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
-          </div>`;
-      }).join('');
-    }
-
-    function katBadge(kat) {
-      if (kat === 'Siap Pengayaan') return '<span class="badge badge-green">Siap Pengayaan</span>';
-      if (kat === 'Berkembang') return '<span class="badge badge-amber">Berkembang</span>';
-      return '<span class="badge badge-red">Butuh Penguatan</span>';
-    }
-
-    function esc(str) {
-      return String(str || '').replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
-    }
-
-    function renderRekap(d) {
-      cachedSiswaForObs = d.siswaList || [];
-      document.getElementById('siswaDatalist').innerHTML = cachedSiswaForObs.map(s => `<option value="${esc(s.nama)}">${esc(s.kelas)}</option>`).join('');
-
-      document.getElementById('kpiTotalSiswa').textContent = d.totalSiswa;
-      document.getElementById('kpiTotalObs').textContent = d.totalObservasi;
-      document.getElementById('kpiKogPenguatan').textContent = d.kognitif['Butuh Penguatan Dasar'] || 0;
-      document.getElementById('kpiKogSiap').textContent = d.kognitif['Siap Pengayaan'] || 0;
-
-      renderBars('gayaBars', d.gayaBelajar, d.totalSiswa);
-      const maxGayaScore = Math.max(1, (d.totalSiswa || 1) * 4);
-      const gsEl = document.getElementById('gayaScoreBars');
-      if (d.gayaSkor) {
-        gsEl.innerHTML = Object.entries(d.gayaSkor).map(([label, val]) => {
-          const num = Number(val) || 0;
-          const pct = Math.round((num / maxGayaScore) * 100);
-          return `<div class="bar-row"><div class="bar-label"><span>${label}</span><span>${num} poin</span></div><div class="bar-track"><div class="bar-fill" style="width:${pct}%; background:var(--accent);"></div></div></div>`;
-        }).join('');
-      }
-      renderBars('kogBars', d.kognitif, d.totalSiswa);
-      renderBars('obsBars', {
-        'A. Media Visual': d.obsAvg.a,
-        'B. Kait Iman-Alam': d.obsAvg.b,
-        'C. Percaya Diri': d.obsAvg.c,
-        'D. Rasa Ingin Tahu': d.obsAvg.d,
-        'E. Peduli Lingkungan': d.obsAvg.e
-      }, 0, 3);
-
-      // Quick cue
-      const cues = [];
-      if (d.totalSiswa > 0) {
-        const penguatanPct = ((d.kognitif['Butuh Penguatan Dasar'] || 0) / d.totalSiswa) * 100;
-        if (penguatanPct >= 50) cues.push('≥50% siswa masih butuh penguatan konsep dasar — siapkan 5 menit video animasi rotasi bumi/siklus air di awal kelas.');
-        const malu = (d.adaptasiSosial && d.adaptasiSosial['Diam saja karena malu/takut salah']) || 0;
-        if (malu > 0) cues.push(`${malu} siswa mengaku diam karena malu — gunakan diskusi berpasangan dulu sebelum menjawab di depan kelas.`);
-      }
-      document.getElementById('quickCueBox').innerHTML = cues.length
-        ? '<strong>💡 Rekomendasi Cepat:</strong> ' + cues.join(' ')
-        : '<strong>💡 Rekomendasi Cepat:</strong> Tindak lanjut otomatis akan muncul di sini seiring data siswa masuk.';
-
-      document.getElementById('q17Table').innerHTML = (d.pertanyaanMenarik || []).map(p =>
-        `<tr><td><strong>${esc(p.nama)}</strong><br><small>${esc(p.kelas)}</small></td><td>${esc(p.inginTahu) || '-'}</td><td>${esc(p.bingung) || '-'}</td></tr>`
-      ).join('') || '<tr><td colspan="3">Belum ada refleksi masuk.</td></tr>';
-
-      document.getElementById('siswaTable').innerHTML = (d.siswaList || []).map(s =>
-        `<tr><td><strong>${esc(s.nama)}</strong></td><td>${esc(s.kelas)}</td><td>${esc(s.gaya)}</td><td>${esc(s.perasaan)}</td><td class="center">${s.skorKognitif}</td><td>${katBadge(s.kategoriKognitif)}</td><td>${esc(s.q19)}</td></tr>`
-      ).join('') || '<tr><td colspan="7">Belum ada data siswa.</td></tr>';
-
-      document.getElementById('obsTable').innerHTML = (d.obsList || []).map(o =>
-        `<tr><td><strong>${esc(o.nama)}</strong></td><td>${esc(o.kelas)}</td><td>${o.a}</td><td>${o.b}</td><td>${o.c}</td><td>${o.d}</td><td>${o.e}</td><td><strong>${o.rata}</strong></td><td>${esc(o.catatan) || '-'}</td></tr>`
-      ).join('') || '<tr><td colspan="9">Belum ada observasi guru.</td></tr>';
-    }
-
-    function konfirmasiHapusData() {
-      const ok = confirm('Hapus SEMUA data siswa dan observasi guru?\n\nJudul kolom di Google Sheet tetap aman, tetapi semua baris data yang masuk akan dikosongkan.');
-      if (!ok) return;
-      const btn = document.getElementById('clearDataBtn');
-      btn.disabled = true;
-      btn.textContent = 'Menghapus...';
-
-      const selesai = () => {
-        btn.disabled = false;
-        btn.textContent = '🗑️ Hapus Data';
-        muatRekap();
-        alert('Semua data berhasil dihapus. Aplikasi siap dipakai kembali!');
-      };
-
-      if (IS_GAS) {
-        google.script.run
-          .withSuccessHandler(selesai)
-          .withFailureHandler(err => {
-            btn.disabled = false;
-            btn.textContent = '🗑️ Hapus Data';
-            alert('Gagal menghapus data: ' + err.message);
-          })
-          .hapusSemuaData(currentPin);
-      } else {
-        localStorage.setItem('pabp_siswa_mock', '[]');
-        localStorage.setItem('pabp_obs_mock', '[]');
-        selesai();
-      }
-    }
-
-    initPreviewStorage();
-    if (IS_GAS) {
-      google.script.run
-        .withSuccessHandler(res => {
-          studentLocked = !!(res && res.locked);
-          applyLockUI();
-        })
-        .getAppLockStatus();
-    } else {
-      studentLocked = localStorage.getItem('pabp_student_locked') === 'true';
-      applyLockUI();
-    }
-  </script>
-</body>
-</html>
+gambar(); muatDraf(); tampil();
+// Kalimat pertanyaan bisa diubah dari tab "Pertanyaan" di spreadsheet
+api('getPertanyaan').then(d => d.forEach(([n, t]) => {
+  if (String(t).trim() && $('t' + n)) { teksBaru[n] = t; $('t' + n).textContent = t; }
+})).catch(e => info('Belum tersambung: ' + e.message));
+</script></body></html>
