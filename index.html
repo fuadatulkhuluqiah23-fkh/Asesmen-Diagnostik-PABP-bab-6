@@ -288,4 +288,17 @@ gambar(); muatDraf(); tampil();
 api('getPertanyaan').then(d => d.forEach(([n, t]) => {
   if (String(t).trim() && $('t' + n)) { teksBaru[n] = t; $('t' + n).textContent = t; }
 })).catch(e => info('Belum tersambung: ' + e.message));
+<script>
+[
+  '1: fokus hanya jika ada gambar/benda • 2: cepat bosan tanpa contoh • 3: tetap fokus tanpa bantuan media',
+  '1: sulit menyebut contoh • 2: bisa setelah dipancing • 3: menjelaskan sendiri',
+  '1: diam atau berbisik • 2: berani di kelompok kecil • 3: aktif di depan kelas',
+  '1: tanpa tanggapan • 2: sesekali bertanya • 3: sering bertanya mengapa/bagaimana',
+  '1: membiarkan sampah • 2: bertindak setelah diingatkan • 3: berinisiatif sendiri'
+].forEach((teks, i) => {
+  const ket = document.createElement('small');
+  ket.textContent = teks;
+  ket.style.cssText = 'display:block;margin-bottom:10px';
+  document.getElementById('a' + i).parentElement.after(ket);
+});
 </script></body></html>
